@@ -13,6 +13,7 @@ import { Footer } from './components/Footer.tsx';
 import { BackToTop } from './components/BackToTop.tsx';
 import { ScrollProgress } from './components/ScrollProgress.tsx';
 import { CustomCursor } from './components/CustomCursor.tsx';
+import { TechByNiteshhPreloader } from './components/TechByNiteshhPreloader.tsx';
 import { useScrollReveal } from './hooks/useScrollReveal.ts';
 
 export default function App() {
@@ -86,69 +87,71 @@ export default function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-[#07090D] text-[#F5F7FA] selection:bg-[#FF8A24] selection:text-white">
-      {/* Scroll Progress Indicator */}
-      <ScrollProgress />
+    <TechByNiteshhPreloader oncePerSession={true}>
+      <div className="min-h-screen bg-[#07090D] text-[#F5F7FA] selection:bg-[#FF8A24] selection:text-white">
+        {/* Scroll Progress Indicator */}
+        <ScrollProgress />
 
-      {/* Subtle Precision Pointer Cursor */}
-      <CustomCursor />
+        {/* Subtle Precision Pointer Cursor */}
+        <CustomCursor />
 
-      {/* Navigation */}
-      <Navbar activeSection={activeSection} />
+        {/* Navigation */}
+        <Navbar activeSection={activeSection} />
 
-      {/* Multi-Chapter Scrollytelling Architecture (Full Page Sequence) */}
-      <main className="relative">
-        {/* Chapter 0: Hero Stage */}
-        <div className="story-chapter story-chapter-hero">
-          <HeroSection />
-        </div>
+        {/* Multi-Chapter Scrollytelling Architecture (Full Page Sequence) */}
+        <main className="relative">
+          {/* Chapter 0: Hero Stage */}
+          <div className="story-chapter story-chapter-hero">
+            <HeroSection />
+          </div>
 
-        {/* Chapter 1: Philosophy & Engineering Perspective */}
-        <div className="story-chapter story-chapter-about">
-          <AboutSection />
-        </div>
+          {/* Chapter 1: Philosophy & Engineering Perspective */}
+          <div className="story-chapter story-chapter-about">
+            <AboutSection />
+          </div>
 
-        {/* Chapter 2: Technical Capability Matrix */}
-        <div className="story-chapter story-chapter-skills">
-          <SkillsSection />
-        </div>
+          {/* Chapter 2: Technical Capability Matrix */}
+          <div className="story-chapter story-chapter-skills">
+            <SkillsSection />
+          </div>
 
-        {/* Chapter 3: Featured Case Studies */}
-        <div className="story-chapter story-chapter-projects">
-          <ProjectsSection />
-        </div>
+          {/* Chapter 3: Featured Case Studies */}
+          <div className="story-chapter story-chapter-projects">
+            <ProjectsSection />
+          </div>
 
-        {/* Chapter 4: Academic Milestones */}
-        <div className="story-chapter story-chapter-education">
-          <EducationSection />
-        </div>
+          {/* Chapter 4: Academic Milestones */}
+          <div className="story-chapter story-chapter-education">
+            <EducationSection />
+          </div>
 
-        {/* Chapter 5: Competitive Hackathon Honors */}
-        <div className="story-chapter story-chapter-achievements">
-          <AchievementsSection />
-        </div>
+          {/* Chapter 5: Competitive Hackathon Honors */}
+          <div className="story-chapter story-chapter-achievements">
+            <AchievementsSection />
+          </div>
 
-        {/* Chapter 6: Field Notes & Technical Logs */}
-        <div className="story-chapter story-chapter-articles">
-          <ArticlesSection />
-        </div>
+          {/* Chapter 6: Field Notes & Technical Logs */}
+          <div className="story-chapter story-chapter-articles">
+            <ArticlesSection />
+          </div>
 
-        {/* Chapter 7: Direct Contact & Transmission */}
-        <div className="story-chapter story-chapter-contact">
-          <ContactSection />
-        </div>
+          {/* Chapter 7: Direct Contact & Transmission */}
+          <div className="story-chapter story-chapter-contact">
+            <ContactSection />
+          </div>
 
-        {/* Chapter 8: Community & Voluntary Backing */}
-        <div className="story-chapter story-chapter-fuel">
-          <FuelCreativitySection />
-        </div>
-      </main>
+          {/* Chapter 8: Community & Voluntary Backing */}
+          <div className="story-chapter story-chapter-fuel">
+            <FuelCreativitySection />
+          </div>
+        </main>
 
-      {/* Footer */}
-      <Footer />
+        {/* Footer */}
+        <Footer />
 
-      {/* Floating Utilities */}
-      <BackToTop />
-    </div>
+        {/* Floating Utilities */}
+        <BackToTop />
+      </div>
+    </TechByNiteshhPreloader>
   );
 }

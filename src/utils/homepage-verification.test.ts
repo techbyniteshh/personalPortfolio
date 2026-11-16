@@ -106,3 +106,11 @@ test('Original Arduino 3D components and assets remain preserved for future rout
   assert.ok(fs.existsSync(path.join(rootDir, 'src/arduino/three/pcbTextures.ts')));
   assert.ok(fs.existsSync(path.join(rootDir, 'src/arduino/data/arduinoSpecs.ts')));
 });
+
+test('Cinematic preloader component is preserved and integrated into App.tsx', () => {
+  assert.ok(fs.existsSync(path.join(rootDir, 'src/components/TechByNiteshhPreloader.tsx')));
+  const appSource = fs.readFileSync(path.join(rootDir, 'src/App.tsx'), 'utf-8');
+  assert.ok(appSource.includes('TechByNiteshhPreloader'));
+  assert.ok(appSource.includes('<TechByNiteshhPreloader'));
+});
+
