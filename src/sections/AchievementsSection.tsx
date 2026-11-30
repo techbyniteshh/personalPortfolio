@@ -1,25 +1,81 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import {
   Trophy,
   Award,
   ExternalLink,
   Eye,
   Building,
+  ArrowUpRight,
 } from 'lucide-react';
-import { ACHIEVEMENTS_DATA } from '../config/portfolio.ts';
+import { ACHIEVEMENTS_DATA, SKILL_CERTIFICATES } from '../config/portfolio.ts';
 import { CertificateModal, type CertificateModalData } from '../components/CertificateModal.tsx';
-import type { AchievementItem } from '../types/portfolio.ts';
+
+interface CredentialItem {
+  id: string;
+  title: string;
+  issuer: string;
+  year: string;
+  category: string;
+  imageUrl: string;
+  rotate?: number;
+  description: string;
+}
 
 export const AchievementsSection: React.FC = () => {
   const [selectedCert, setSelectedCert] = useState<CertificateModalData | null>(null);
+  const [hoveredItem, setHoveredItem] = useState<CredentialItem | null>(null);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const [lerpedPos, setLerpedPos] = useState({ x: 0, y: 0 });
+  const listRef = useRef<HTMLDivElement | null>(null);
 
-  const handleOpenCertificate = (item: AchievementItem) => {
+  // Combine real credentials from portfolio.ts (Certificates + Hackathon Honors)
+  const allCredentials: CredentialItem[] = [
+    ...ACHIEVEMENTS_DATA.map((a) => ({
+      id: a.id,
+      title: a.title,
+      issuer: a.issuer,
+      year: a.year,
+      category: a.badgeType,
+      imageUrl: a.imageUrl,
+      rotate: a.rotate,
+      description: a.description,
+    })),
+    ...SKILL_CERTIFICATES.map((c) => ({
+      id: c.id,
+      title: c.title,
+      issuer: c.issuer,
+      year: c.year,
+      category: c.category,
+      imageUrl: c.imageUrl,
+      description: c.description,
+    })),
+  ];
+
+  const handleMouseMove = (e: React.MouseEvent) => {
+    setMousePos({ x: e.clientX, y: e.clientY });
+  };
+
+  // Smooth floating preview lerp
+  useEffect(() => {
+    let animId: number;
+    const lerpLoop = () => {
+      setLerpedPos((prev) => ({
+        x: prev.x + (mousePos.x - prev.x) * 0.14,
+        y: prev.y + (mousePos.y - prev.y) * 0.14,
+      }));
+      animId = requestAnimationFrame(lerpLoop);
+    };
+    animId = requestAnimationFrame(lerpLoop);
+    return () => cancelAnimationFrame(animId);
+  }, [mousePos]);
+
+  const handleOpenCertificate = (item: CredentialItem) => {
     if (!item.imageUrl) return;
     setSelectedCert({
       title: item.title,
       issuer: item.issuer,
       year: item.year,
-      category: item.badgeType,
+      category: item.category,
       imageUrl: item.imageUrl,
       rotate: item.rotate || 0,
       description: item.description,
@@ -27,130 +83,129 @@ export const AchievementsSection: React.FC = () => {
   };
 
   return (
-    <section id="achievements" className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.09] relative">
+    <section
+      id="achievements"
+      onMouseMove={handleMouseMove}
+      className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.08] relative overflow-hidden"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        {/* Header */}
-        <div data-reveal className="text-center max-w-2xl mx-auto mb-14">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1118] border border-white/[0.1] text-xs font-mono font-medium text-[#FF8A24] mb-3 backdrop-blur-md">
+        {/* Section Header */}
+        <div data-reveal className="mb-16">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF8A24] mb-3 tracking-widest uppercase">
             <Trophy className="w-3.5 h-3.5" />
-            <span>CHAPTER 05 // COMPETITIVE MILESTONES</span>
+            <span>VERIFIED CREDENTIALS // HOVER ARCHIVE</span>
           </div>
-          <h2 className="font-display text-display-2 text-white">
-            Hackathon Honors
+          <h2 className="font-display text-display-2 text-white font-bold leading-tight">
+            Certifications & Honors
           </h2>
-          <p className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed">
-            Verified competitive hackathon participation certificates from Smart India Hackathon (SIH), Stampers National Hackathon, and Vesdiam Technologies.
+          <p className="font-body mt-2 text-sm sm:text-base text-[#A3ADBA] max-w-2xl leading-relaxed">
+            National hackathon qualifications and verified technical certifications across AI, full-stack, and cybersecurity.
           </p>
         </div>
 
-        {/* Hackathon Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7 max-w-6xl mx-auto">
-          {ACHIEVEMENTS_DATA.map((item) => (
-            <div
-              key={item.id}
-              className="rounded-3xl p-6 bg-[#0D1118] border border-white/[0.09] hover:border-[#FF8A24]/35 hover:-translate-y-1 transition-all shadow-xl flex flex-col justify-between group"
-            >
-              <div>
-                {/* Certificate Image Thumbnail */}
-                {item.imageUrl && (
-                  <div
-                    role="button"
-                    tabIndex={0}
-                    onClick={() => handleOpenCertificate(item)}
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter' || e.key === ' ') {
-                        handleOpenCertificate(item);
-                      }
-                    }}
-                    className="relative w-full h-52 rounded-2xl overflow-hidden bg-black/50 border border-white/[0.08] mb-4 cursor-pointer select-none group/thumb flex items-center justify-center p-2"
-                    title="Click to view full certificate"
+        {/* Section 5: Giant Full-Width Hover List */}
+        <div ref={listRef} className="border-t border-white/[0.08] flex flex-col">
+          {allCredentials.map((item, idx) => {
+            const isHovered = hoveredItem?.id === item.id;
+            const hasHoveredOther = hoveredItem !== null && !isHovered;
+
+            return (
+              <div
+                key={item.id}
+                onMouseEnter={() => setHoveredItem(item)}
+                onMouseLeave={() => setHoveredItem(null)}
+                onClick={() => handleOpenCertificate(item)}
+                className={`group border-b border-white/[0.08] py-8 sm:py-10 transition-all duration-300 cursor-pointer flex flex-col md:flex-row md:items-center justify-between gap-4 ${
+                  hasHoveredOther ? 'opacity-30' : 'opacity-100'
+                }`}
+              >
+                {/* Left: Index & Giant Title */}
+                <div className="flex items-baseline gap-4 sm:gap-8 max-w-3xl">
+                  <span
+                    className={`font-mono text-xs sm:text-sm tracking-wider transition-colors duration-200 ${
+                      isHovered ? 'text-[#FF8A24]' : 'text-slate-500'
+                    }`}
                   >
-                    <div
-                      className={`w-full h-full flex items-center justify-center transition-transform duration-300 ${
-                        item.rotate === 90 ? 'rotate-90 scale-[1.3]' : 'group-hover/thumb:scale-105'
-                      }`}
-                    >
-                      <img
-                        src={item.imageUrl}
-                        alt={item.title}
-                        className="max-h-full max-w-full object-contain rounded"
-                        loading="lazy"
-                      />
-                    </div>
-
-                    {/* Hover Overlay */}
-                    <div className="absolute inset-0 bg-black/60 opacity-0 group-hover/thumb:opacity-100 transition-opacity flex items-center justify-center gap-2 text-white text-xs font-mono font-semibold">
-                      <Eye className="w-4 h-4 text-[#49C8FF]" />
-                      <span>INSPECT CERTIFICATE</span>
-                    </div>
-
-                    <span className="absolute bottom-2 right-2 px-2 py-0.5 rounded-md bg-black/85 text-[10px] font-mono text-white/90 border border-white/10">
-                      {item.year}
-                    </span>
-                  </div>
-                )}
-
-                {/* Badge Category & Issuer */}
-                <div className="flex items-center justify-between gap-2 mb-2 flex-wrap">
-                  <span className="text-[11px] font-mono font-medium text-[#FF8A24] bg-[#FF8A24]/10 border border-[#FF8A24]/20 px-2.5 py-0.5 rounded">
-                    {item.badgeType}
+                    0{idx + 1}
                   </span>
-                  <span className="text-xs font-mono text-[#A3ADBA] flex items-center gap-1 font-medium">
-                    <Building className="w-3.5 h-3.5 text-[#FF8A24]" />
-                    <span>{item.issuer}</span>
-                  </span>
+
+                  <h3
+                    className={`text-xl sm:text-3xl md:text-4xl lg:text-5xl font-display font-bold tracking-tight transition-all duration-200 ${
+                      isHovered
+                        ? 'text-[#FF8A24] translate-x-2'
+                        : 'text-white group-hover:text-[#FF8A24]'
+                    }`}
+                  >
+                    {item.title}
+                  </h3>
                 </div>
 
-                <h3 className="font-display font-bold text-base sm:text-lg text-white mb-2 leading-snug group-hover:text-[#FF8A24] transition-colors">
-                  {item.title}
-                </h3>
-
-                <p className="font-body text-xs sm:text-sm text-[#A3ADBA] leading-relaxed mb-4">
-                  {item.description}
-                </p>
-              </div>
-
-              {/* Card Footer Actions */}
-              <div className="pt-4 border-t border-white/[0.08] flex items-center justify-between">
-                {item.imageUrl ? (
-                  <button
-                    type="button"
-                    onClick={() => handleOpenCertificate(item)}
-                    className="text-xs font-mono font-semibold text-[#FF8A24] hover:text-[#FFA04D] flex items-center gap-1.5 focus:outline-none transition-colors"
-                  >
-                    <Eye className="w-3.5 h-3.5" />
-                    <span>VIEW CERTIFICATE</span>
-                  </button>
-                ) : (
-                  <span className="text-xs font-mono text-slate-500 flex items-center gap-1">
-                    <Award className="w-3.5 h-3.5 text-[#FF8A24]" />
-                    <span>OFFICIAL RECORD</span>
+                {/* Right: Category, Issuer, and Year */}
+                <div className="flex items-center gap-4 pl-8 md:pl-0 font-mono text-xs text-slate-400">
+                  <span className="hidden sm:inline-block px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-[11px] text-slate-300">
+                    {item.category}
                   </span>
-                )}
+                  <span className="text-white/80">{item.issuer}</span>
+                  <span className="text-[#FF8A24] font-semibold">{item.year}</span>
+                  <ArrowUpRight
+                    className={`w-4 h-4 transition-transform duration-200 ${
+                      isHovered ? 'text-[#FF8A24] translate-x-1 -translate-y-1' : 'text-slate-600'
+                    }`}
+                  />
+                </div>
 
-                {item.verificationUrl && (
-                  <a
-                    href={item.verificationUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-white/5 transition-colors"
-                    title="External Verification"
-                    aria-label={`Verify ${item.title}`}
-                  >
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                )}
+                {/* Mobile Inline Thumbnail Preview */}
+                <div className="md:hidden mt-3 pl-8 flex items-center gap-3">
+                  <img
+                    src={item.imageUrl}
+                    alt={item.title}
+                    className="w-20 h-14 object-cover rounded border border-white/10"
+                  />
+                  <span className="font-mono text-[10px] text-slate-400">
+                    Tap to inspect full certificate
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
       </div>
 
-      {/* Certificate Viewer Modal */}
+      {/* Desktop Floating Preview Thumbnail (Follows Cursor) */}
+      {hoveredItem && (
+        <div
+          style={{
+            left: `${lerpedPos.x + 24}px`,
+            top: `${lerpedPos.y - 120}px`,
+          }}
+          className="hidden md:flex fixed z-50 pointer-events-none rounded-xl p-2 bg-[#0D1118]/95 border border-[#FF8A24]/40 shadow-2xl backdrop-blur-md flex-col w-64 animate-in fade-in zoom-in-95 duration-150"
+        >
+          <div className="w-full h-36 rounded-lg overflow-hidden bg-black/60 flex items-center justify-center p-1.5">
+            <img
+              src={hoveredItem.imageUrl}
+              alt={hoveredItem.title}
+              className={`max-h-full max-w-full object-contain ${
+                hoveredItem.rotate === 90 ? 'rotate-90 scale-[1.2]' : ''
+              }`}
+            />
+          </div>
+          <div className="pt-2 px-1">
+            <div className="font-mono text-[10px] text-[#FF8A24] uppercase tracking-wider">
+              {hoveredItem.category} // {hoveredItem.year}
+            </div>
+            <div className="font-display font-bold text-xs text-white truncate mt-0.5">
+              {hoveredItem.title}
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Existing Modal preserved */}
       <CertificateModal
-        certificate={selectedCert}
+        isOpen={Boolean(selectedCert)}
+        data={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
     </section>

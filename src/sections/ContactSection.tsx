@@ -8,9 +8,11 @@ import {
   Lock,
   ShieldCheck,
   Server,
+  FileText,
 } from 'lucide-react';
 import { PORTFOLIO_CONFIG } from '../config/portfolio.ts';
 import { validateContactForm } from '../utils/portfolio-logic.ts';
+import { ResumeModal } from '../components/ResumeModal.tsx';
 import type { ContactFormData, ContactApiResponse } from '../types/portfolio.ts';
 
 export const ContactSection: React.FC = () => {
@@ -28,6 +30,7 @@ export const ContactSection: React.FC = () => {
   const [formErrors, setFormErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitResult, setSubmitResult] = useState<ContactApiResponse | null>(null);
+  const [isResumeOpen, setIsResumeOpen] = useState(false);
   const [backendStatus, setBackendStatus] = useState<{
     emailServiceConfigured: boolean;
     provider: string;
@@ -120,34 +123,34 @@ export const ContactSection: React.FC = () => {
   };
 
   return (
-    <section id="contact" className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.09] relative overflow-hidden">
+    <section id="contact" className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.08] relative overflow-hidden">
       {/* Background ambient lighting */}
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FF8A24]/[0.05] rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#FF8A24]/[0.05] rounded-full blur-[140px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
-        {/* Header */}
+        {/* Header without chapter badge */}
         <div data-reveal className="text-center max-w-2xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#0D1118] border border-white/[0.1] text-xs font-mono font-medium text-[#FF8A24] mb-3 backdrop-blur-md">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF8A24] mb-3 tracking-widest uppercase">
             <Mail className="w-3.5 h-3.5" />
-            <span>FINALE // DIRECT TRANSMISSION</span>
+            <span>TRANSMISSION // DIRECT INBOX</span>
           </div>
-          <h2 className="font-display text-display-2 text-white">
+          <h2 className="font-display text-display-2 text-white font-bold leading-tight">
             Have a Project in Mind? <br />
             <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A24] via-[#FDBA74] to-[#49C8FF]">
               Let's Build It.
             </span>
           </h2>
-          <p className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed">
+          <p className="font-body mt-4 text-sm sm:text-base text-[#A3ADBA] leading-relaxed">
             {PORTFOLIO_CONFIG.contact.subheading}
           </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 max-w-5xl mx-auto items-start">
           
-          {/* Left Side: Contact Information & Guarantees (5 cols) */}
+          {/* Left Side: Contact Information & Resume Block (5 cols) */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-3xl p-6 sm:p-8 bg-[#0D1118] border border-white/[0.09] shadow-xl">
+            <div className="rounded-2xl p-6 sm:p-8 bg-[#0D1118] border border-white/[0.08] shadow-xl">
               <h3 className="font-display font-bold text-xl text-white mb-4">
                 Let's Build Something Meaningful
               </h3>
@@ -157,11 +160,11 @@ export const ContactSection: React.FC = () => {
 
               <div className="space-y-4 text-xs sm:text-sm">
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#121923] border border-white/[0.08] flex items-center justify-center text-[#FF8A24] shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#121923] border border-white/[0.08] flex items-center justify-center text-[#FF8A24] shrink-0">
                     <Mail className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-slate-500 block">DIRECT INBOX</span>
+                    <span className="text-[10px] font-mono text-slate-500 block">DIRECT INBOX</span>
                     <a
                       href={`mailto:${PORTFOLIO_CONFIG.contact.ownerEmail}`}
                       className="font-mono font-medium text-white hover:text-[#FF8A24] transition-colors"
@@ -172,24 +175,39 @@ export const ContactSection: React.FC = () => {
                 </div>
 
                 <div className="flex items-center gap-3">
-                  <div className="w-9 h-9 rounded-xl bg-[#121923] border border-white/[0.08] flex items-center justify-center text-[#49C8FF] shrink-0">
+                  <div className="w-9 h-9 rounded-lg bg-[#121923] border border-white/[0.08] flex items-center justify-center text-[#FF8A24] shrink-0">
                     <ShieldCheck className="w-4 h-4" />
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-slate-500 block">RESPONSE GUARANTEE</span>
+                    <span className="text-[10px] font-mono text-slate-500 block">RESPONSE PROTOCOL</span>
                     <span className="font-mono text-slate-200">Within 24–48 Business Hours</span>
                   </div>
                 </div>
               </div>
 
+              {/* Resume CTA Block */}
+              <div className="mt-6 pt-5 border-t border-white/[0.08]">
+                <button
+                  type="button"
+                  onClick={() => setIsResumeOpen(true)}
+                  className="w-full py-3 px-4 rounded-xl bg-white/[0.04] border border-white/[0.08] text-white hover:border-[#FF8A24]/40 hover:text-[#FF8A24] transition-all flex items-center justify-between font-mono text-xs"
+                >
+                  <span className="flex items-center gap-2">
+                    <FileText className="w-4 h-4 text-[#FF8A24]" />
+                    <span>INSPECT OFFICIAL RESUME</span>
+                  </span>
+                  <span className="text-[10px] text-[#FF8A24]">VIEW PDF &rarr;</span>
+                </button>
+              </div>
+
               {/* Backend Service Status Badge */}
               {backendStatus && (
-                <div className="mt-6 pt-5 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-[#A3ADBA]">
+                <div className="mt-4 pt-4 border-t border-white/[0.08] flex items-center justify-between text-[11px] font-mono text-[#A3ADBA]">
                   <div className="flex items-center gap-2">
                     <Server className="w-3.5 h-3.5 text-emerald-400" />
                     <span>API: {backendStatus.provider}</span>
                   </div>
-                  <span className="font-mono text-emerald-400 bg-emerald-500/15 border border-emerald-500/30 px-2 py-0.5 rounded">
+                  <span className="font-mono text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2 py-0.5 rounded text-[10px]">
                     ONLINE
                   </span>
                 </div>
@@ -197,7 +215,7 @@ export const ContactSection: React.FC = () => {
             </div>
 
             {/* Email Flow Transparency Note */}
-            <div className="rounded-2xl p-4 bg-[#040609] border border-white/[0.06] text-xs font-mono text-[#A3ADBA] space-y-2">
+            <div className="rounded-xl p-4 bg-[#040609] border border-white/[0.06] text-xs font-mono text-[#A3ADBA] space-y-2">
               <span className="font-bold text-slate-200 flex items-center gap-1.5">
                 <Lock className="w-3.5 h-3.5 text-[#FF8A24]" />
                 <span>WHAT HAPPENS ON SUBMISSION?</span>
@@ -210,14 +228,14 @@ export const ContactSection: React.FC = () => {
             </div>
           </div>
 
-          {/* Right Side: Working Contact Form (7 cols) */}
+          {/* Right Side: Working Hairline-Underlined Contact Form (7 cols) */}
           <div className="lg:col-span-7">
-            <div className="rounded-3xl p-6 sm:p-8 bg-[#0D1118] border border-white/[0.09] shadow-xl">
+            <div className="rounded-2xl p-6 sm:p-8 bg-[#0D1118] border border-white/[0.08] shadow-xl">
               {submitResult && submitResult.success ? (
                 /* Success State */
                 <div className="text-center py-8 animate-in fade-in duration-300">
-                  <div className="w-16 h-16 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto mb-4">
-                    <CheckCircle2 className="w-8 h-8" />
+                  <div className="w-14 h-14 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mx-auto mb-4">
+                    <CheckCircle2 className="w-7 h-7" />
                   </div>
                   <h3 className="font-display text-2xl font-bold text-white mb-2">
                     Message Dispatched!
@@ -226,7 +244,7 @@ export const ContactSection: React.FC = () => {
                     {submitResult.message}
                   </p>
 
-                  <div className="p-4 rounded-2xl bg-[#040609] border border-white/[0.06] max-w-md mx-auto text-left text-xs font-mono space-y-2 mb-6">
+                  <div className="p-4 rounded-xl bg-[#040609] border border-white/[0.06] max-w-md mx-auto text-left text-xs font-mono space-y-2 mb-6">
                     <div className="flex justify-between">
                       <span className="text-slate-400">Owner Alert:</span>
                       <span className="text-emerald-400 font-medium">Dispatched</span>
@@ -240,14 +258,14 @@ export const ContactSection: React.FC = () => {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="btn-ghost-dark px-5 py-2.5 rounded-xl text-xs font-mono font-medium text-white hover:text-[#FF8A24]"
+                    className="border border-[#FF8A24] text-[#FF8A24] hover:bg-[#FF8A24]/10 px-5 py-2.5 rounded-lg text-xs font-mono font-medium transition-all"
                   >
                     SEND ANOTHER MESSAGE
                   </button>
                 </div>
               ) : (
-                /* Interactive Form */
-                <form onSubmit={handleSubmit} noValidate className="space-y-4">
+                /* Interactive Hairline-Underlined Form */
+                <form onSubmit={handleSubmit} noValidate className="space-y-6">
                   {/* Honeypot Spam Protection Field */}
                   <div className="hidden" aria-hidden="true">
                     <label htmlFor="websiteHoneypot">Leave this blank</label>
@@ -283,10 +301,10 @@ export const ContactSection: React.FC = () => {
                     </div>
                   )}
 
-                  {/* Name and Email */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {/* Name and Email with Hairline Underlines */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="fullName" className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                      <label htmlFor="fullName" className="block text-xs font-mono text-slate-300 mb-1">
                         FULL NAME <span className="text-[#FF8A24]">*</span>
                       </label>
                       <input
@@ -297,9 +315,9 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. Maya Sharma"
                         value={formData.fullName}
                         onChange={handleChange}
-                        className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#040609] border ${
-                          formErrors.fullName ? 'border-red-500 bg-red-950/20' : 'border-white/[0.09]'
-                        } text-white placeholder-slate-500 focus:outline-none focus:border-[#FF8A24]/50`}
+                        className={`w-full bg-transparent border-0 border-b ${
+                          formErrors.fullName ? 'border-red-500' : 'border-white/20'
+                        } focus:border-[#FF8A24] focus:ring-0 px-1 py-2 text-sm text-white placeholder-slate-600 transition-colors outline-none`}
                       />
                       {formErrors.fullName && (
                         <p className="mt-1 text-[11px] font-mono text-red-400">{formErrors.fullName}</p>
@@ -307,7 +325,7 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="email" className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                      <label htmlFor="email" className="block text-xs font-mono text-slate-300 mb-1">
                         EMAIL ADDRESS <span className="text-[#FF8A24]">*</span>
                       </label>
                       <input
@@ -318,9 +336,9 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. maya@example.com"
                         value={formData.email}
                         onChange={handleChange}
-                        className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#040609] border ${
-                          formErrors.email ? 'border-red-500 bg-red-950/20' : 'border-white/[0.09]'
-                        } text-white placeholder-slate-500 focus:outline-none focus:border-[#FF8A24]/50`}
+                        className={`w-full bg-transparent border-0 border-b ${
+                          formErrors.email ? 'border-red-500' : 'border-white/20'
+                        } focus:border-[#FF8A24] focus:ring-0 px-1 py-2 text-sm text-white placeholder-slate-600 transition-colors outline-none`}
                       />
                       {formErrors.email && (
                         <p className="mt-1 text-[11px] font-mono text-red-400">{formErrors.email}</p>
@@ -329,9 +347,9 @@ export const ContactSection: React.FC = () => {
                   </div>
 
                   {/* Category and Subject */}
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                     <div>
-                      <label htmlFor="category" className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                      <label htmlFor="category" className="block text-xs font-mono text-slate-300 mb-1">
                         INQUIRY CATEGORY <span className="text-[#FF8A24]">*</span>
                       </label>
                       <select
@@ -339,7 +357,7 @@ export const ContactSection: React.FC = () => {
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
-                        className="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#040609] border border-white/[0.09] text-white focus:outline-none focus:border-[#FF8A24]/50"
+                        className="w-full bg-transparent border-0 border-b border-white/20 focus:border-[#FF8A24] focus:ring-0 px-1 py-2 text-sm text-white transition-colors outline-none cursor-pointer"
                       >
                         {PORTFOLIO_CONFIG.contact.categories.map((cat) => (
                           <option key={cat} value={cat} className="bg-[#0D1118] text-white">
@@ -350,7 +368,7 @@ export const ContactSection: React.FC = () => {
                     </div>
 
                     <div>
-                      <label htmlFor="subject" className="block text-xs font-mono font-medium text-slate-300 mb-1">
+                      <label htmlFor="subject" className="block text-xs font-mono text-slate-300 mb-1">
                         SUBJECT LINE <span className="text-[#FF8A24]">*</span>
                       </label>
                       <input
@@ -361,9 +379,9 @@ export const ContactSection: React.FC = () => {
                         placeholder="e.g. Collaboration on Embedded IoT System"
                         value={formData.subject}
                         onChange={handleChange}
-                        className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#040609] border ${
-                          formErrors.subject ? 'border-red-500 bg-red-950/20' : 'border-white/[0.09]'
-                        } text-white placeholder-slate-500 focus:outline-none focus:border-[#FF8A24]/50`}
+                        className={`w-full bg-transparent border-0 border-b ${
+                          formErrors.subject ? 'border-red-500' : 'border-white/20'
+                        } focus:border-[#FF8A24] focus:ring-0 px-1 py-2 text-sm text-white placeholder-slate-600 transition-colors outline-none`}
                       />
                       {formErrors.subject && (
                         <p className="mt-1 text-[11px] font-mono text-red-400">{formErrors.subject}</p>
@@ -371,88 +389,69 @@ export const ContactSection: React.FC = () => {
                     </div>
                   </div>
 
-                  {/* Message */}
+                  {/* Message Field with Hairline Underline */}
                   <div>
                     <div className="flex justify-between items-center mb-1">
-                      <label htmlFor="message" className="block text-xs font-mono font-medium text-slate-300">
+                      <label htmlFor="message" className="block text-xs font-mono text-slate-300">
                         MESSAGE DETAILS <span className="text-[#FF8A24]">*</span>
                       </label>
                       <span className="text-[11px] font-mono text-slate-500">
-                        {formData.message.length}/3000
+                        {formData.message.length}/2000
                       </span>
                     </div>
                     <textarea
                       id="message"
                       name="message"
-                      rows={4}
                       required
-                      placeholder="Hi Nitesh, I came across your portfolio and wanted to discuss..."
+                      rows={4}
+                      placeholder="Share your project vision, timeline, questions or hardware specs..."
                       value={formData.message}
                       onChange={handleChange}
-                      className={`w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm font-medium bg-[#040609] border ${
-                        formErrors.message ? 'border-red-500 bg-red-950/20' : 'border-white/[0.09]'
-                      } text-white placeholder-slate-500 resize-none focus:outline-none focus:border-[#FF8A24]/50`}
+                      className={`w-full bg-transparent border-0 border-b ${
+                        formErrors.message ? 'border-red-500' : 'border-white/20'
+                      } focus:border-[#FF8A24] focus:ring-0 px-1 py-2 text-sm text-white placeholder-slate-600 transition-colors outline-none resize-y`}
                     />
                     {formErrors.message && (
                       <p className="mt-1 text-[11px] font-mono text-red-400">{formErrors.message}</p>
                     )}
                   </div>
 
-                  {/* Preferred Contact Method */}
-                  <div>
-                    <label htmlFor="preferredContact" className="block text-xs font-mono font-medium text-slate-300 mb-1">
-                      PREFERRED REPLY CHANNEL (OPTIONAL)
-                    </label>
+                  {/* Consent Checkbox */}
+                  <div className="flex items-start gap-2.5 pt-2">
                     <input
-                      type="text"
-                      id="preferredContact"
-                      name="preferredContact"
-                      placeholder="e.g. Email / LinkedIn / Discord"
-                      value={formData.preferredContact}
+                      type="checkbox"
+                      id="consent"
+                      name="consent"
+                      checked={formData.consent}
                       onChange={handleChange}
-                      className="w-full px-3.5 py-2 rounded-xl text-xs font-medium bg-[#040609] border border-white/[0.09] text-white placeholder-slate-500 focus:outline-none focus:border-[#FF8A24]/50"
+                      className="mt-1 rounded bg-[#040609] border-white/20 text-[#FF8A24] focus:ring-[#FF8A24]"
                     />
-                  </div>
-
-                  {/* Privacy Consent Checkbox */}
-                  <div className="pt-2">
-                    <label className="flex items-start gap-2.5 cursor-pointer select-none">
-                      <input
-                        type="checkbox"
-                        name="consent"
-                        checked={formData.consent}
-                        onChange={handleChange}
-                        className="mt-0.5 accent-[#FF8A24] rounded"
-                      />
-                      <span className="text-xs text-[#A3ADBA]">
-                        I consent to Nitesh Chaurasiya processing my name and email solely for replying to this message. Zero spam.
-                      </span>
+                    <label htmlFor="consent" className="text-xs text-slate-400 leading-snug">
+                      I understand this message will be transmitted directly to Nitesh Chaurasiya and a receipt confirmation will be sent to my email.
                     </label>
-                    {formErrors.consent && (
-                      <p className="mt-1 text-[11px] font-mono text-red-400">{formErrors.consent}</p>
-                    )}
                   </div>
+                  {formErrors.consent && (
+                    <p className="text-[11px] font-mono text-red-400">{formErrors.consent}</p>
+                  )}
 
-                  {/* Submit Button */}
-                  <div className="pt-3">
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="btn-primary-orange w-full py-3.5 rounded-xl text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-lg disabled:opacity-60 cursor-pointer disabled:cursor-not-allowed"
-                    >
-                      {isSubmitting ? (
-                        <>
-                          <RefreshCw className="w-4 h-4 animate-spin" />
-                          <span>Dispatching Transmission & Generating Receipt...</span>
-                        </>
-                      ) : (
-                        <>
-                          <Send className="w-4 h-4" />
-                          <span>Send Message</span>
-                        </>
-                      )}
-                    </button>
-                  </div>
+                  {/* Outlined Accent-Colored Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 border border-[#FF8A24] text-[#FF8A24] hover:bg-[#FF8A24]/10 bg-transparent rounded-xl font-mono text-xs font-semibold tracking-wider flex items-center justify-center gap-2 transition-all shadow-[0_0_14px_rgba(255,138,36,0.15)] disabled:opacity-50 cursor-pointer"
+                  >
+                    {isSubmitting ? (
+                      <>
+                        <RefreshCw className="w-4 h-4 animate-spin" />
+                        <span>DISPATCHING TELEMETRY PACKET...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-4 h-4" />
+                        <span>DISPATCH TRANSMISSION</span>
+                      </>
+                    )}
+                  </button>
                 </form>
               )}
             </div>
@@ -460,6 +459,12 @@ export const ContactSection: React.FC = () => {
 
         </div>
       </div>
+
+      {/* Official Resume Modal */}
+      <ResumeModal
+        isOpen={isResumeOpen}
+        onClose={() => setIsResumeOpen(false)}
+      />
     </section>
   );
 };

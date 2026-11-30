@@ -12,6 +12,7 @@ import { FuelCreativitySection } from './sections/FuelCreativitySection.tsx';
 import { Footer } from './components/Footer.tsx';
 import { BackToTop } from './components/BackToTop.tsx';
 import { ScrollProgress } from './components/ScrollProgress.tsx';
+import { SideRail } from './components/SideRail.tsx';
 import { CustomCursor } from './components/CustomCursor.tsx';
 import { TechByNiteshhPreloader } from './components/TechByNiteshhPreloader.tsx';
 import { useScrollReveal } from './hooks/useScrollReveal.ts';
@@ -91,6 +92,12 @@ export default function App() {
       <div className="min-h-screen bg-[#07090D] text-[#F5F7FA] selection:bg-[#FF8A24] selection:text-white">
         {/* Scroll Progress Indicator */}
         <ScrollProgress />
+
+        {/* Cinematic Noise Grain Overlay */}
+        <div className="film-grain-overlay" aria-hidden="true" />
+
+        {/* Desktop Navigation Side Rail */}
+        <SideRail activeSection={activeSection} />
 
         {/* Subtle Precision Pointer Cursor */}
         <CustomCursor />

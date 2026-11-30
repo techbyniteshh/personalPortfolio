@@ -7,19 +7,30 @@
   --font-cormorant: 'Cormorant Garamond', Georgia, serif;
   --font-nova: 'Nova Square', sans-serif;
   --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'IBM Plex Mono', monospace;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
 
-  /* Elite Creative Tech Palette */
-  --bg-primary: #07090D;
-  --surface-secondary: #0D1118;
-  --surface-elevated: #121923;
+  /* Signal Descent Canonical Design Tokens */
+  --bg: #07090D;
+  --bg-2: #0D1118;
+  --bg-elevated: #121923;
+  --ink: #F5F7FA;
+  --muted: #A3ADBA;
+  --accent: #FF8A24;
+  --accent-soft: rgba(255, 138, 36, 0.35);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  /* Elite Creative Tech Palette (Backward-compatible mappings) */
+  --bg-primary: var(--bg);
+  --surface-secondary: var(--bg-2);
+  --surface-elevated: var(--bg-elevated);
   --surface-sunken: #040609;
   
-  --text-primary: #F5F7FA;
-  --text-secondary: #A3ADBA;
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
   --text-muted: #5E6C7D;
 
-  --accent-orange: #FF8A24;
+  --accent-orange: var(--accent);
   --accent-orange-hover: #F97316;
   --accent-orange-glow: rgba(255, 138, 36, 0.25);
   
@@ -27,7 +38,7 @@
   --accent-cyan-hover: #38BDF8;
   --accent-cyan-glow: rgba(73, 200, 255, 0.25);
   
-  --border-subtle: rgba(255, 255, 255, 0.09);
+  --border-subtle: var(--line);
   --border-focus: rgba(255, 138, 36, 0.45);
   --border-cyan: rgba(73, 200, 255, 0.40);
 }
@@ -407,3 +418,63 @@ input[type="button"],
     transition: none !important;
   }
 }
+
+/* ==========================================================================
+   Signal Descent Experience Utilities
+   ========================================================================== */
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.border-accent-soft {
+  border-color: var(--accent-soft);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-muted-custom {
+  color: var(--muted);
+}
+
+.border-line {
+  border-color: var(--line);
+}
+
+.bg-surface-2 {
+  background-color: var(--bg-2);
+}
+
+.hud-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Subtle Film Grain Noise Overlay (GPU-accelerated, pointer-events off) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+

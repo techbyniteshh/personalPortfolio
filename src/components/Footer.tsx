@@ -6,9 +6,21 @@ export const Footer: React.FC = () => {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#040609] border-t border-white/[0.09] pt-16 pb-12 text-[#A3ADBA]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-10 border-b border-white/[0.08]">
+    <footer className="bg-[#040609] border-t border-white/[0.09] pt-20 pb-12 text-[#A3ADBA] relative overflow-hidden">
+      {/* Monumental Watermark cropped by the bottom edge */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none select-none absolute bottom-0 left-1/2 -translate-x-1/2 translate-y-[35%] w-full text-center whitespace-nowrap font-display font-black text-[15vw] leading-none tracking-tighter text-[#0D1118]/80"
+        style={{
+          WebkitTextStroke: '1px rgba(255, 138, 36, 0.08)',
+          color: 'rgba(13, 17, 24, 0.7)',
+        }}
+      >
+        TECHBYNITESHH
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-12 border-b border-white/[0.08]">
           {/* Brand */}
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-[#0D1118] border border-white/[0.1] flex items-center justify-center text-[#FF8A24]">
