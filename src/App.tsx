@@ -14,7 +14,7 @@ import { BackToTop } from './components/BackToTop.tsx';
 import { ScrollProgress } from './components/ScrollProgress.tsx';
 import { SideRail } from './components/SideRail.tsx';
 import { CustomCursor } from './components/CustomCursor.tsx';
-import { TechByNiteshhPreloader } from './components/TechByNiteshhPreloader.tsx';
+import { TechByNiteshhPreloader } from './components/preloader/TechByNiteshhPreloader.tsx';
 import { useScrollReveal } from './hooks/useScrollReveal.ts';
 
 export default function App() {
@@ -88,7 +88,7 @@ export default function App() {
   }, []);
 
   return (
-    <TechByNiteshhPreloader oncePerSession={true}>
+    <TechByNiteshhPreloader oncePerSession={true} totalDurationMs={9000}>
       <div className="min-h-screen bg-[#07090D] text-[#F5F7FA] selection:bg-[#FF8A24] selection:text-white">
         {/* Scroll Progress Indicator */}
         <ScrollProgress />
