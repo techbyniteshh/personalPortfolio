@@ -1,0 +1,480 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-hero: 'Playfair Display', Georgia, serif;
+  --font-michroma: 'Michroma', sans-serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
+  --font-nova: 'Nova Square', sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+
+  /* Signal Descent Canonical Design Tokens */
+  --bg: #07090D;
+  --bg-2: #0D1118;
+  --bg-elevated: #121923;
+  --ink: #F5F7FA;
+  --muted: #A3ADBA;
+  --accent: #FF8A24;
+  --accent-soft: rgba(255, 138, 36, 0.35);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.18);
+
+  /* Elite Creative Tech Palette (Backward-compatible mappings) */
+  --bg-primary: var(--bg);
+  --surface-secondary: var(--bg-2);
+  --surface-elevated: var(--bg-elevated);
+  --surface-sunken: #040609;
+  
+  --text-primary: var(--ink);
+  --text-secondary: var(--muted);
+  --text-muted: #5E6C7D;
+
+  --accent-orange: var(--accent);
+  --accent-orange-hover: #F97316;
+  --accent-orange-glow: rgba(255, 138, 36, 0.25);
+  
+  --accent-cyan: #49C8FF;
+  --accent-cyan-hover: #38BDF8;
+  --accent-cyan-glow: rgba(73, 200, 255, 0.25);
+  
+  --border-subtle: var(--line);
+  --border-focus: rgba(255, 138, 36, 0.45);
+  --border-cyan: rgba(73, 200, 255, 0.40);
+}
+
+/* Global Reset & Base */
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  min-height: 100vh;
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Responsive Headline Scales with clamp() */
+h1, .text-display-1 {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+}
+
+h2, .text-display-2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 4vw, 3.25rem);
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  font-weight: 700;
+}
+
+h3, .text-display-3 {
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.5vw, 2rem);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  font-weight: 600;
+}
+
+h4, h5, h6 {
+  font-family: var(--font-display);
+  letter-spacing: -0.015em;
+}
+
+code, pre, .font-mono {
+  font-family: var(--font-mono);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-hero {
+  font-family: var(--font-hero);
+}
+
+.font-michroma {
+  font-family: var(--font-michroma);
+}
+
+.font-cormorant {
+  font-family: var(--font-cormorant);
+}
+
+.font-nova {
+  font-family: var(--font-nova);
+}
+
+.font-body {
+  font-family: var(--font-body);
+}
+
+/* ==========================================================================
+   Global Button Typography — Michroma
+   ========================================================================== */
+
+button,
+button.font-mono,
+button.font-display,
+button.font-body,
+.btn-primary-orange,
+.btn-ghost-dark,
+.neu-btn,
+.neu-btn-primary,
+[role="button"],
+input[type="submit"],
+input[type="button"],
+.font-button {
+  font-family: var(--font-michroma), sans-serif !important;
+  letter-spacing: 0.04em;
+}
+
+/* ==========================================================================
+   Creative Tech Surfaces & Cards
+   ========================================================================== */
+
+.surface-card {
+  background: var(--surface-secondary);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.surface-card:hover {
+  border-color: rgba(255, 138, 36, 0.35);
+  box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.7);
+}
+
+.surface-elevated {
+  background: var(--surface-elevated);
+  border: 1px solid var(--border-subtle);
+  border-radius: 1.25rem;
+}
+
+/* Primary Button Styling */
+.btn-primary-orange {
+  background: linear-gradient(135deg, #FF8A24 0%, #EA580C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px var(--accent-orange-glow);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-primary-orange:hover {
+  background: linear-gradient(135deg, #FFA04D 0%, #C2410C 100%);
+  box-shadow: 0 8px 26px rgba(255, 138, 36, 0.45);
+  transform: translateY(-1.5px);
+}
+
+.btn-primary-orange:active {
+  transform: translateY(1px);
+}
+
+.btn-ghost-dark {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+
+.btn-ghost-dark:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+  transform: translateY(-1px);
+}
+
+/* Backward Compatibility with neu-btn */
+.neu-btn-primary {
+  background: linear-gradient(135deg, #FF8A24 0%, #EA580C 100%);
+  color: #FFFFFF;
+  box-shadow: 0 4px 18px var(--accent-orange-glow);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  cursor: pointer;
+}
+.neu-btn-primary:hover {
+  background: linear-gradient(135deg, #FFA04D 0%, #C2410C 100%);
+  box-shadow: 0 8px 26px rgba(255, 138, 36, 0.45);
+  transform: translateY(-1.5px);
+}
+.neu-btn {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.neu-btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  color: #FFFFFF;
+}
+
+/* Form Inputs */
+.neu-input {
+  background: var(--surface-sunken);
+  border: 1px solid var(--border-subtle);
+  color: var(--text-primary);
+  transition: all 0.2s ease;
+}
+.neu-input:focus {
+  outline: none;
+  border-color: var(--accent-orange);
+  box-shadow: 0 0 0 2px var(--accent-orange-glow);
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg-primary);
+}
+::-webkit-scrollbar-thumb {
+  background: #1B2332;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2D3A52;
+}
+
+/* ==========================================================================
+   Hero Section Atmospheric Cinematic Styling
+   ========================================================================== */
+
+.hero-section {
+  position: relative;
+  background-color: #06090e;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(7, 9, 13, 0.90) 0%,
+      rgba(7, 9, 13, 0.72) 48%,
+      rgba(7, 9, 13, 0.22) 100%
+    ),
+    url('/assets/hero-background.jpg');
+  background-size: cover;
+  background-position: center center;
+  background-repeat: no-repeat;
+}
+
+@media (max-width: 1024px) {
+  .hero-section {
+    background-position: 65% center;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(7, 9, 13, 0.92) 0%,
+        rgba(7, 9, 13, 0.76) 55%,
+        rgba(7, 9, 13, 0.35) 100%
+      ),
+      url('/assets/hero-background.jpg');
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-section {
+    background-position: 72% center;
+    background-image:
+      linear-gradient(
+        180deg,
+        rgba(7, 9, 13, 0.94) 0%,
+        rgba(7, 9, 13, 0.84) 50%,
+        rgba(7, 9, 13, 0.45) 100%
+      ),
+      url('/assets/hero-background.jpg');
+  }
+}
+
+/* ==========================================================================
+   Advanced Multi-Section Sticky Storytelling System (All Chapters)
+   ========================================================================== */
+
+.story-chapter {
+  background-color: var(--bg-primary);
+  position: relative;
+}
+
+@media (min-width: 1025px) and (min-height: 720px) {
+  .story-chapter {
+    position: sticky;
+    top: 0;
+    box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.85);
+    border-top: 1px solid var(--border-subtle);
+  }
+
+  /* Layered z-index hierarchy across all chapters */
+  .story-chapter-hero {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+  }
+  .story-chapter-about {
+    z-index: 20;
+  }
+  .story-chapter-skills {
+    z-index: 30;
+  }
+  .story-chapter-projects {
+    z-index: 40;
+  }
+  .story-chapter-education {
+    z-index: 50;
+  }
+  .story-chapter-achievements {
+    z-index: 60;
+  }
+  .story-chapter-articles {
+    z-index: 70;
+  }
+  .story-chapter-contact {
+    z-index: 80;
+  }
+  .story-chapter-fuel {
+    z-index: 90;
+  }
+}
+
+/* On smaller screens or constrained height, fall back to fluid natural scroll */
+@media (max-width: 1024px), (max-height: 719px) {
+  .story-chapter,
+  .story-chapter-hero,
+  .story-chapter-about,
+  .story-chapter-skills,
+  .story-chapter-projects,
+  .story-chapter-education,
+  .story-chapter-achievements,
+  .story-chapter-articles,
+  .story-chapter-contact,
+  .story-chapter-fuel {
+    position: relative !important;
+    top: auto !important;
+    box-shadow: none !important;
+  }
+}
+
+/* ==========================================================================
+   Motion Design: Text & Card Reveal System
+   ========================================================================== */
+
+/* Above-the-fold hero elements are always rendered visible immediately */
+.hero-section [data-reveal] {
+  opacity: 1 !important;
+  transform: none !important;
+}
+
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal].revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal="slide-left"] {
+  opacity: 0;
+  transform: translateX(-30px);
+}
+[data-reveal="slide-left"].revealed {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+[data-reveal-delay="100"] { transition-delay: 100ms; }
+[data-reveal-delay="150"] { transition-delay: 150ms; }
+[data-reveal-delay="200"] { transition-delay: 200ms; }
+[data-reveal-delay="250"] { transition-delay: 250ms; }
+[data-reveal-delay="300"] { transition-delay: 300ms; }
+[data-reveal-delay="400"] { transition-delay: 400ms; }
+[data-reveal-delay="500"] { transition-delay: 500ms; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ==========================================================================
+   Signal Descent Experience Utilities
+   ========================================================================== */
+
+.text-accent {
+  color: var(--accent);
+}
+
+.bg-accent {
+  background-color: var(--accent);
+}
+
+.bg-accent-soft {
+  background-color: var(--accent-soft);
+}
+
+.border-accent {
+  border-color: var(--accent);
+}
+
+.border-accent-soft {
+  border-color: var(--accent-soft);
+}
+
+.text-ink {
+  color: var(--ink);
+}
+
+.text-muted-custom {
+  color: var(--muted);
+}
+
+.border-line {
+  border-color: var(--line);
+}
+
+.bg-surface-2 {
+  background-color: var(--bg-2);
+}
+
+.hud-mono {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Subtle Film Grain Noise Overlay (GPU-accelerated, pointer-events off) */
+.film-grain-overlay {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: 9998;
+  opacity: 0.028;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+}
+
