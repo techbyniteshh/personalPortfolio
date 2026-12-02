@@ -81,9 +81,18 @@ export default function App() {
     window.addEventListener('resize', updateStickyAlignment, { passive: true });
     const timer = setTimeout(updateStickyAlignment, 600);
 
+    let resizeObserver: ResizeObserver | null = null;
+    if (typeof ResizeObserver !== 'undefined') {
+      resizeObserver = new ResizeObserver(() => updateStickyAlignment());
+      document.querySelectorAll<HTMLElement>('.story-chapter').forEach((el) => {
+        resizeObserver?.observe(el);
+      });
+    }
+
     return () => {
       clearTimeout(timer);
       window.removeEventListener('resize', updateStickyAlignment);
+      resizeObserver?.disconnect();
     };
   }, []);
 

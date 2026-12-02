@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import { scrollToSection } from '../utils/scrollNavigation.ts';
 
 interface NavbarProps {
   activeSection: string;
@@ -39,6 +40,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           {/* Brand Mark: Exclusive Logo Image */}
           <a
             href="#hero"
+            onClick={(e) => {
+              e.preventDefault();
+              scrollToSection('hero');
+            }}
             className="flex items-center group focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF8A24] rounded-full transition-transform hover:scale-105"
             aria-label="TechByNiteshh Homepage"
           >
@@ -57,6 +62,10 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
                 <a
                   key={link.name}
                   href={link.href}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(link.href);
+                  }}
                   className={`px-4 py-1.5 rounded-full font-button text-[11px] tracking-wide transition-all duration-200 ${
                     isActive
                       ? 'bg-[#FF8A24]/15 text-[#FF8A24] font-semibold border border-[#FF8A24]/30 shadow-sm'
@@ -93,7 +102,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
               <a
                 key={link.name}
                 href={link.href}
-                onClick={() => setMobileMenuOpen(false)}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setMobileMenuOpen(false);
+                  scrollToSection(link.href);
+                }}
                 className={`block px-3.5 py-2.5 rounded-xl font-button text-xs tracking-wider ${
                   isActive
                     ? 'text-[#FF8A24] bg-[#FF8A24]/10 font-semibold border border-[#FF8A24]/20'
@@ -107,7 +120,11 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection }) => {
           <div className="pt-3 border-t border-white/[0.08]">
             <a
               href="#contact"
-              onClick={() => setMobileMenuOpen(false)}
+              onClick={(e) => {
+                e.preventDefault();
+                setMobileMenuOpen(false);
+                scrollToSection('#contact');
+              }}
               className="btn-primary-orange block w-full text-center py-2.5 rounded-xl text-sm font-semibold"
             >
               Contact Me

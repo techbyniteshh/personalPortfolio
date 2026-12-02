@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import { scrollToSection } from '../../utils/scrollNavigation.ts';
 
 export interface PreloaderProps {
   children: React.ReactNode;
@@ -300,6 +301,17 @@ export function TechByNiteshhPreloader({
       document.body.style.overflow = prevOverflow;
     };
   }, [isComplete, oncePerSession, totalDurationMs]);
+
+  // Ensure URL hash (e.g. /#about) scrolls to the exact section once preloader unmounts
+  useEffect(() => {
+    if (!isComplete || typeof window === 'undefined') return;
+    const hash = window.location.hash;
+    if (!hash) return;
+    const timer = window.setTimeout(() => {
+      scrollToSection(hash, 'auto');
+    }, 60);
+    return () => window.clearTimeout(timer);
+  }, [isComplete]);
 
   if (isComplete) {
     return <>{children}</>;

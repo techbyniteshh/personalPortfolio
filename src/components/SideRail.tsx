@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { scrollToSection } from '../utils/scrollNavigation.ts';
 
 interface SideRailProps {
   activeSection: string;
@@ -31,10 +32,7 @@ export const SideRail: React.FC<SideRailProps> = ({ activeSection }) => {
   }, []);
 
   const scrollTo = (id: string) => {
-    const el = document.getElementById(id);
-    if (el) {
-      el.scrollIntoView({ behavior: 'smooth' });
-    }
+    scrollToSection(id, 'smooth');
   };
 
   return (
