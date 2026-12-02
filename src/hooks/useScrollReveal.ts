@@ -9,7 +9,7 @@ export function useScrollReveal() {
     const elements = document.querySelectorAll('[data-reveal]');
     if (!elements.length) return;
 
-    // Check if user prefers reduced motion or window/document is missing
+    // Legitimate accessibility / compatibility fallback
     const prefersReducedMotion =
       typeof window !== 'undefined' &&
       typeof window.matchMedia === 'function' &&
@@ -20,11 +20,11 @@ export function useScrollReveal() {
       return;
     }
 
-    // Immediately reveal elements that are already within or near the initial viewport
+    // Immediately reveal elements already within or near the initial viewport on mount
     const windowH = typeof window !== 'undefined' ? window.innerHeight || 800 : 800;
     elements.forEach((el) => {
       const rect = el.getBoundingClientRect();
-      if (rect.top <= windowH + 120) {
+      if (rect.top <= windowH + 80) {
         revealElement(el);
       }
     });
@@ -39,8 +39,8 @@ export function useScrollReveal() {
         });
       },
       {
-        threshold: 0.01,
-        rootMargin: '120px 0px 120px 0px',
+        threshold: 0.08,
+        rootMargin: '0px 0px -40px 0px',
       }
     );
 
@@ -50,13 +50,7 @@ export function useScrollReveal() {
       }
     });
 
-    // Safety timeout: after 1200ms ensure all elements are visible so no section is left hidden
-    const timer = setTimeout(() => {
-      elements.forEach(revealElement);
-    }, 1200);
-
     return () => {
-      clearTimeout(timer);
       observer.disconnect();
     };
   }, []);

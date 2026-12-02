@@ -1,47 +1,13 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React from 'react';
 import { Lightbulb, Terminal, Cpu, Sparkles, BookOpen } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.tsx';
+import { TextReveal } from '../components/TextReveal.tsx';
 
 export const AboutSection: React.FC = () => {
   const { data } = usePortfolio();
-  const statementRef = useRef<HTMLDivElement | null>(null);
-  const [typedText, setTypedText] = useState('');
-  const [hasStartedTyping, setHasStartedTyping] = useState(false);
 
   // Exact positioning statement from live CMS / src/config/portfolio.ts
   const fullStatement = data.profile.statement;
-
-  useEffect(() => {
-    const el = statementRef.current;
-    if (!el) return;
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0].isIntersecting && !hasStartedTyping) {
-          setHasStartedTyping(true);
-        }
-      },
-      { threshold: 0.1 }
-    );
-
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, [hasStartedTyping]);
-
-  useEffect(() => {
-    if (!hasStartedTyping) return;
-
-    let charIdx = 0;
-    const interval = setInterval(() => {
-      charIdx++;
-      setTypedText(fullStatement.slice(0, charIdx));
-      if (charIdx >= fullStatement.length) {
-        clearInterval(interval);
-      }
-    }, 24);
-
-    return () => clearInterval(interval);
-  }, [hasStartedTyping, fullStatement]);
 
   const journeyPillars = [
     {
@@ -76,13 +42,19 @@ export const AboutSection: React.FC = () => {
           <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF8A24] tracking-widest uppercase mb-3">
             <span>ABOUT</span>
           </div>
-          <h2 className="font-display text-display-2 text-white font-bold leading-tight">
-            Curious by Nature, <br />
-            <span className="text-[#FF8A24]">Builder by Practice.</span>
-          </h2>
-          <p className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed">
-            {fullStatement}
-          </p>
+          <TextReveal
+            as="h2"
+            variant="mask"
+            text="Curious by Nature, Builder by Practice."
+            highlight="Builder by Practice."
+            className="font-display text-display-2 text-white font-bold leading-tight"
+          />
+          <TextReveal
+            as="p"
+            variant="typewriter"
+            text={fullStatement}
+            className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed min-h-[3.25rem]"
+          />
         </div>
 
         {/* Story Grid */}

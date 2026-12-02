@@ -1,21 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
+import { useScrollProgress } from '../hooks/useScrollProgress.ts';
 
 export const ScrollProgress: React.FC = () => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollTotal > 0) {
-        const currentProgress = (window.scrollY / scrollTotal) * 100;
-        setProgress(Math.min(100, Math.max(0, currentProgress)));
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const progress = useScrollProgress();
 
   return (
     <div
@@ -23,7 +10,7 @@ export const ScrollProgress: React.FC = () => {
       aria-hidden="true"
     >
       <div
-        className="h-full bg-gradient-to-r from-[#FF8A24] via-[#FDBA74] to-[#49C8FF] transition-all duration-75 ease-out"
+        className="h-full bg-[#FF8A24] transition-[width] duration-75 ease-out"
         style={{ width: `${progress}%` }}
       />
     </div>

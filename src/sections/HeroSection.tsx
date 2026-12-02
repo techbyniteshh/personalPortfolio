@@ -8,6 +8,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { scrollToSection } from '../utils/scrollNavigation.ts';
+import { TextReveal } from '../components/TextReveal.tsx';
 
 export const HeroSection: React.FC = () => {
   const { data } = usePortfolio();
@@ -28,18 +29,28 @@ export const HeroSection: React.FC = () => {
           </div>
         )}
 
-        <h1 className="font-display text-display-1 text-white font-bold leading-[1.06] tracking-tight mb-6">
-          Building Ideas Into{' '}
-          <span className="text-[#FF8A24]">Real-World</span>{' '}
-          Digital Experiences.
-        </h1>
+        <TextReveal
+          as="h1"
+          variant="mask"
+          text="Building Ideas Into Real-World Digital Experiences."
+          highlight="Real-World"
+          className="font-display text-display-1 text-white font-bold leading-[1.06] tracking-tight mb-6"
+        />
 
-        <p className="font-body text-base sm:text-xl text-[#A3ADBA] leading-relaxed mb-10 max-w-2xl">
+        <p
+          data-reveal
+          data-reveal-delay="150"
+          className="font-body text-base sm:text-xl text-[#A3ADBA] leading-relaxed mb-10 max-w-2xl"
+        >
           {profile.subheadline}
         </p>
 
         {/* Action Buttons */}
-        <div className="flex flex-wrap items-center gap-4 mb-12">
+        <div
+          data-reveal
+          data-reveal-delay="250"
+          className="flex flex-wrap items-center gap-4 mb-12"
+        >
           <a
             href="#projects"
             onClick={(e) => {
@@ -66,7 +77,11 @@ export const HeroSection: React.FC = () => {
         </div>
 
         {/* Minimal Metrics & Socials */}
-        <div className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/[0.08]">
+        <div
+          data-reveal
+          data-reveal-delay="300"
+          className="flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/[0.08]"
+        >
           <div className="flex items-center gap-6 font-mono text-xs text-[#A3ADBA]">
             <span>
               <strong className="text-white">{totalProjects}</strong> Projects

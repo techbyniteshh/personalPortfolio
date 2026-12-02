@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { CertificateModal, type CertificateModalData } from '../components/CertificateModal.tsx';
+import { TextReveal } from '../components/TextReveal.tsx';
 
 interface CredentialItem {
   id: string;
@@ -99,9 +100,12 @@ export const AchievementsSection: React.FC = () => {
             <Trophy className="w-3.5 h-3.5" />
             <span>VERIFIED CREDENTIALS // HOVER ARCHIVE</span>
           </div>
-          <h2 className="font-display text-display-2 text-white font-bold leading-tight">
-            Certifications & Honors
-          </h2>
+          <TextReveal
+            as="h2"
+            variant="mask"
+            text="Certifications & Honors"
+            className="font-display text-display-2 text-white font-bold leading-tight"
+          />
           <p className="font-body mt-2 text-sm sm:text-base text-[#A3ADBA] max-w-2xl leading-relaxed">
             National hackathon qualifications and verified technical certifications across AI, full-stack, and cybersecurity.
           </p>
@@ -207,8 +211,7 @@ export const AchievementsSection: React.FC = () => {
 
       {/* Existing Modal preserved */}
       <CertificateModal
-        isOpen={Boolean(selectedCert)}
-        data={selectedCert}
+        certificate={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
     </section>

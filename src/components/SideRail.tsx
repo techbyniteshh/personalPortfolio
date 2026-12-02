@@ -1,5 +1,6 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { scrollToSection } from '../utils/scrollNavigation.ts';
+import { useScrollProgress } from '../hooks/useScrollProgress.ts';
 
 interface SideRailProps {
   activeSection: string;
@@ -10,26 +11,14 @@ const SECTIONS = [
   { id: 'about', label: 'About' },
   { id: 'skills', label: 'Skills' },
   { id: 'projects', label: 'Projects' },
-  { id: 'achievements', label: 'Certifications' },
   { id: 'education', label: 'Education' },
+  { id: 'achievements', label: 'Certifications' },
+  { id: 'articles', label: 'Notes' },
   { id: 'contact', label: 'Contact' },
 ];
 
 export const SideRail: React.FC<SideRailProps> = ({ activeSection }) => {
-  const [scrollProgress, setScrollProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const scrollTotal = document.documentElement.scrollHeight - window.innerHeight;
-      if (scrollTotal > 0) {
-        setScrollProgress(Math.min(1, Math.max(0, window.scrollY / scrollTotal)));
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    handleScroll();
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const scrollProgress = useScrollProgress() / 100;
 
   const scrollTo = (id: string) => {
     scrollToSection(id, 'smooth');

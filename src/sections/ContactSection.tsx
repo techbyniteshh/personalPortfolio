@@ -13,6 +13,7 @@ import {
 import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { validateContactForm } from '../utils/portfolio-logic.ts';
 import { ResumeModal } from '../components/ResumeModal.tsx';
+import { TextReveal } from '../components/TextReveal.tsx';
 import type { ContactFormData, ContactApiResponse } from '../types/portfolio.ts';
 
 export const ContactSection: React.FC = () => {
@@ -137,12 +138,13 @@ export const ContactSection: React.FC = () => {
             <Mail className="w-3.5 h-3.5" />
             <span>TRANSMISSION // DIRECT INBOX</span>
           </div>
-          <h2 className="font-display text-display-2 text-white font-bold leading-tight">
-            Have a Project in Mind? <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A24] via-[#FDBA74] to-[#49C8FF]">
-              Let's Build It.
-            </span>
-          </h2>
+          <TextReveal
+            as="h2"
+            variant="mask"
+            text="Have a Project in Mind? Let's Build It."
+            highlight="Let's Build It."
+            className="font-display text-display-2 text-white font-bold leading-tight"
+          />
           <p className="font-body mt-4 text-sm sm:text-base text-[#A3ADBA] leading-relaxed">
             {PORTFOLIO_CONFIG.contact.subheading}
           </p>

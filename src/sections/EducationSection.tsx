@@ -8,6 +8,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.tsx';
+import { TextReveal } from '../components/TextReveal.tsx';
 
 export const EducationSection: React.FC = () => {
   const { data } = usePortfolio();
@@ -77,9 +78,12 @@ export const EducationSection: React.FC = () => {
             <GraduationCap className="w-3.5 h-3.5" />
             <span>ACADEMIC FOUNDATIONS</span>
           </div>
-          <h2 className="font-display text-display-2 text-white font-bold">
-            Academic Milestones
-          </h2>
+          <TextReveal
+            as="h2"
+            variant="mask"
+            text="Academic Milestones"
+            className="font-display text-display-2 text-white font-bold"
+          />
           <p className="font-body mt-3 text-sm sm:text-base text-[#A3ADBA] leading-relaxed">
             Hands-on technical vocational degree in Internet of Things combined with strong CBSE senior secondary foundations.
           </p>

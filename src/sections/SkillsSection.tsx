@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { CertificateModal, type CertificateModalData } from '../components/CertificateModal.tsx';
+import { TextReveal } from '../components/TextReveal.tsx';
 
 interface TrailItem {
   id: number;
@@ -157,9 +158,12 @@ export const SkillsSection: React.FC = () => {
             <Wrench className="w-3.5 h-3.5" />
             <span>ARCHITECTURAL CAPABILITY MATRIX</span>
           </div>
-          <h2 className="font-display text-display-2 text-white font-bold">
-            Technical Stack & Engineering Tools
-          </h2>
+          <TextReveal
+            as="h2"
+            variant="mask"
+            text="Technical Stack & Engineering Tools"
+            className="font-display text-display-2 text-white font-bold"
+          />
           <p className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed">
             Concrete technical competencies across IoT hardware, embedded protocols, Python automation, and modern full-stack web engineering.
           </p>
@@ -402,8 +406,7 @@ export const SkillsSection: React.FC = () => {
 
       {/* Reusable Certificate Modal */}
       <CertificateModal
-        isOpen={Boolean(selectedCert)}
-        data={selectedCert}
+        certificate={selectedCert}
         onClose={() => setSelectedCert(null)}
       />
     </section>

@@ -151,6 +151,8 @@ export const ArduinoViewport: React.FC<ArduinoViewportProps> = ({
     let contactShadowMat: THREE.MeshBasicMaterial | undefined;
     let contactShadowTex: THREE.CanvasTexture | undefined;
     let resizeObserver: ResizeObserver | undefined;
+    let stopPresetTransition: (() => void) | undefined;
+    let onControlsChange: (() => void) | undefined;
     let rafId = 0;
 
     const isHeadless =
@@ -209,11 +211,11 @@ export const ArduinoViewport: React.FC<ArduinoViewportProps> = ({
       controls.maxPolarAngle = Math.PI * 0.85;
       controls.update();
 
-      const stopPresetTransition = () => {
+      stopPresetTransition = () => {
         stateRef.current.transitioningPreset = false;
         stateRef.current.needsRender = true;
       };
-      const onControlsChange = () => {
+      onControlsChange = () => {
         stateRef.current.needsRender = true;
       };
       controls.addEventListener('start', stopPresetTransition);
@@ -440,8 +442,8 @@ export const ArduinoViewport: React.FC<ArduinoViewportProps> = ({
       if (rafId) cancelAnimationFrame(rafId);
       if (resizeObserver) resizeObserver.disconnect();
       if (controls) {
-        controls.removeEventListener('start', stopPresetTransition);
-        controls.removeEventListener('change', onControlsChange);
+        if (stopPresetTransition) controls.removeEventListener('start', stopPresetTransition);
+        if (onControlsChange) controls.removeEventListener('change', onControlsChange);
         controls.dispose();
       }
       if (renderer?.domElement) {
