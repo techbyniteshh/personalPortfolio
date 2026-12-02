@@ -82,48 +82,6 @@ function PortfolioShell() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Dynamic Sticky Alignment for Full-Page Scrollytelling:
-  // When a section's height exceeds the viewport height on desktop, pin when its
-  // bottom reaches the viewport bottom so all cards and buttons are fully viewable.
-  useEffect(() => {
-    const updateStickyAlignment = () => {
-      const isDesktop = window.innerWidth >= 1025 && window.innerHeight >= 720;
-      const chapters = document.querySelectorAll<HTMLElement>('.story-chapter');
-
-      chapters.forEach((el) => {
-        if (!isDesktop) {
-          el.style.top = '';
-          return;
-        }
-        const vh = window.innerHeight;
-        const h = el.offsetHeight;
-        if (h > vh) {
-          el.style.top = `${vh - h}px`;
-        } else {
-          el.style.top = '0px';
-        }
-      });
-    };
-
-    updateStickyAlignment();
-    window.addEventListener('resize', updateStickyAlignment, { passive: true });
-    const timer = setTimeout(updateStickyAlignment, 600);
-
-    let resizeObserver: ResizeObserver | null = null;
-    if (typeof ResizeObserver !== 'undefined') {
-      resizeObserver = new ResizeObserver(() => updateStickyAlignment());
-      document.querySelectorAll<HTMLElement>('.story-chapter').forEach((el) => {
-        resizeObserver?.observe(el);
-      });
-    }
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('resize', updateStickyAlignment);
-      resizeObserver?.disconnect();
-    };
-  }, []);
-
   if (isAdminRoute) {
     return (
       <AdminPanel
