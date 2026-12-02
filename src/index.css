@@ -1,13 +1,8 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-hero: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-michroma: 'Sora', system-ui, sans-serif;
-  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
-  --font-nova: 'Nova Square', sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Signal Descent Canonical Design Tokens */
@@ -53,6 +48,7 @@ html {
 
 body {
   font-family: var(--font-body);
+  font-weight: 400;
   background-color: var(--bg-primary);
   color: var(--text-primary);
   min-height: 100vh;
@@ -65,16 +61,16 @@ body {
 /* Responsive Headline Scales with clamp() */
 h1, .text-display-1 {
   font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5.5vw, 4.75rem);
-  line-height: 1.08;
+  font-size: clamp(2.5rem, 5.8vw, 4.75rem);
+  line-height: 1.05;
   letter-spacing: -0.035em;
-  font-weight: 800;
+  font-weight: 700;
 }
 
 h2, .text-display-2 {
   font-family: var(--font-display);
-  font-size: clamp(1.85rem, 4vw, 3.25rem);
-  line-height: 1.15;
+  font-size: clamp(1.9rem, 4vw, 3.25rem);
+  line-height: 1.12;
   letter-spacing: -0.025em;
   font-weight: 700;
 }
@@ -82,7 +78,7 @@ h2, .text-display-2 {
 h3, .text-display-3 {
   font-family: var(--font-display);
   font-size: clamp(1.35rem, 2.5vw, 2rem);
-  line-height: 1.25;
+  line-height: 1.22;
   letter-spacing: -0.02em;
   font-weight: 600;
 }
@@ -92,42 +88,25 @@ h4, h5, h6 {
   letter-spacing: -0.015em;
 }
 
-code, pre, .font-mono {
+code, pre, .font-mono, time {
   font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
 }
 
 .font-display {
   font-family: var(--font-display);
 }
 
-.font-hero {
-  font-family: var(--font-hero);
-}
-
-.font-michroma {
-  font-family: var(--font-michroma);
-}
-
-.font-cormorant {
-  font-family: var(--font-cormorant);
-}
-
-.font-nova {
-  font-family: var(--font-nova);
-}
-
 .font-body {
   font-family: var(--font-body);
+  line-height: 1.65;
 }
 
 /* ==========================================================================
-   Global Button Typography — Michroma
+   Global Button Typography
    ========================================================================== */
 
 button,
-button.font-mono,
-button.font-display,
-button.font-body,
 .btn-primary-orange,
 .btn-ghost-dark,
 .neu-btn,
@@ -136,8 +115,8 @@ button.font-body,
 input[type="submit"],
 input[type="button"],
 .font-button {
-  font-family: var(--font-michroma), sans-serif !important;
-  letter-spacing: 0.04em;
+  font-family: var(--font-display);
+  letter-spacing: 0.02em;
 }
 
 /* ==========================================================================
@@ -415,14 +394,10 @@ input[type="button"],
 .hud-mono {
   font-family: var(--font-mono);
   font-size: 11px;
-  letter-spacing: 0.08em;
+  font-weight: 500;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
-}
-
-.font-editorial {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.025em;
+  font-variant-numeric: tabular-nums;
 }
 
 /* Subtle Film Grain Noise Overlay (GPU-accelerated, pointer-events off) */

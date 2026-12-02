@@ -388,8 +388,8 @@ export function TechByNiteshhPreloader({
             -webkit-text-fill-color: currentColor !important;
             border: none !important;
             box-shadow: none !important;
-            font-family: 'Nova Square', sans-serif !important;
-            font-weight: 400;
+            font-family: var(--font-display) !important;
+            font-weight: 700;
             font-synthesis: none;
             text-rendering: geometricPrecision;
           }
@@ -398,7 +398,7 @@ export function TechByNiteshhPreloader({
             background: transparent !important;
             background-image: none !important;
             -webkit-text-fill-color: currentColor !important;
-            font-family: 'Cormorant Garamond', Georgia, serif !important;
+            font-family: var(--font-display) !important;
             font-weight: 500;
             text-rendering: optimizeLegibility;
           }
@@ -465,7 +465,7 @@ export function TechByNiteshhPreloader({
                 transform: `translate3d(${(1 - act4Progress) * -18}px, ${
                   (1 - act4Progress) * 8
                 }px, 0) scale(${0.96 + act4Progress * 0.04})`,
-                fontFamily: '"Cormorant Garamond", Georgia, serif',
+                fontFamily: 'var(--font-display)',
                 fontWeight: 500,
                 fontStyle: 'normal',
                 fontSize: 'clamp(1.65rem, 3.85vw, 3.35rem)',
@@ -499,7 +499,7 @@ export function TechByNiteshhPreloader({
                 display: 'inline-flex',
                 alignItems: 'baseline',
                 background: 'transparent',
-                fontFamily: '"Nova Square", sans-serif',
+                fontFamily: 'var(--font-display)',
                 fontWeight: 400,
                 fontSize: 'clamp(2.2rem, 5.4vw, 4.75rem)',
                 letterSpacing: '0.06em',
