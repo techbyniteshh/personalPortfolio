@@ -1,8 +1,10 @@
 import React from 'react';
 import { Newspaper, Clock, ArrowUpRight } from 'lucide-react';
-import { ARTICLES_DATA } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 
 export const ArticlesSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const ARTICLES_DATA = data.articles;
   return (
     <section id="articles" className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.09] relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

@@ -8,11 +8,13 @@ import {
   ShieldAlert,
   RotateCcw,
 } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { buildUpiPaymentUri } from '../utils/portfolio-logic.ts';
 import { UpiQrCode } from '../components/UpiQrCode.tsx';
 
 export const FuelCreativitySection: React.FC = () => {
+  const { data } = usePortfolio();
+  const PORTFOLIO_CONFIG = { profile: data.profile, donation: data.donation, contact: data.contact };
   const [selectedAmount, setSelectedAmount] = useState<number>(
     PORTFOLIO_CONFIG.donation.defaultAmount
   );

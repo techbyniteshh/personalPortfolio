@@ -11,11 +11,13 @@ import {
   Info,
   ExternalLink,
 } from 'lucide-react';
-import { PROJECTS_DATA } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { ProjectModal } from '../components/ProjectModal.tsx';
 import type { Project } from '../types/portfolio.ts';
 
 export const ProjectsSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const PROJECTS_DATA = data.projects;
   const containerRef = useRef<HTMLElement | null>(null);
   const [activeModalProject, setActiveModalProject] = useState<Project | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);

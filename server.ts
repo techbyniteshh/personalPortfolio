@@ -4,6 +4,7 @@ import { fileURLToPath } from 'url';
 import dotenv from 'dotenv';
 import { validateContactForm, escapeHtml } from './src/utils/portfolio-logic.ts';
 import type { ContactApiResponse } from './src/types/portfolio.ts';
+import { registerCmsRoutes } from './server/cms.ts';
 
 dotenv.config();
 
@@ -18,7 +19,10 @@ const SENDER_EMAIL = process.env.SENDER_EMAIL || OWNER_EMAIL;
 const SENDER_NAME = process.env.SENDER_NAME || 'Nitesh Chaurasiya';
 const APP_URL = process.env.APP_URL || 'https://nitesh-chaurasiya.vercel.app';
 
-app.use(express.json({ limit: '100kb' }));
+app.use(express.json({ limit: '250kb' }));
+
+// Register Portfolio CMS & Google Sheets sync routes
+registerCmsRoutes(app);
 
 // Simple in-memory rate limiting: max 5 requests per hour per IP
 const ipRateLimitMap = new Map<string, { count: number; resetTime: number }>();

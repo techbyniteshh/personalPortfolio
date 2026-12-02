@@ -1,8 +1,10 @@
 import React from 'react';
 import { Terminal, Github, Linkedin, Twitter, Youtube, Mail } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 
 export const Footer: React.FC = () => {
+  const { data } = usePortfolio();
+  const PORTFOLIO_CONFIG = { profile: data.profile, donation: data.donation, contact: data.contact };
   const currentYear = new Date().getFullYear();
 
   return (
@@ -89,9 +91,17 @@ export const Footer: React.FC = () => {
           <p className="text-center sm:text-left">
             // DESIGNED WITH INTENT &bull; BUILT FOR PERFORMANCE &bull; FUELED BY COFFEE
           </p>
-          <p className="text-center sm:text-right">
-            &copy; {currentYear} {PORTFOLIO_CONFIG.profile.name}. ALL RIGHTS RESERVED.
-          </p>
+          <div className="flex items-center gap-4">
+            <a
+              href="/admin"
+              className="text-slate-600 hover:text-[#FF8A24] transition-colors tracking-widest"
+            >
+              [ADMIN]
+            </a>
+            <p className="text-center sm:text-right">
+              &copy; {currentYear} {PORTFOLIO_CONFIG.profile.name}. ALL RIGHTS RESERVED.
+            </p>
+          </div>
         </div>
       </div>
     </footer>

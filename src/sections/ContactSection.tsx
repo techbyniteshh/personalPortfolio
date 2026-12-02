@@ -10,12 +10,14 @@ import {
   Server,
   FileText,
 } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { validateContactForm } from '../utils/portfolio-logic.ts';
 import { ResumeModal } from '../components/ResumeModal.tsx';
 import type { ContactFormData, ContactApiResponse } from '../types/portfolio.ts';
 
 export const ContactSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const PORTFOLIO_CONFIG = { profile: data.profile, donation: data.donation, contact: data.contact };
   const [formData, setFormData] = useState<ContactFormData>({
     fullName: '',
     email: '',

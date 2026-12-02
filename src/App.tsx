@@ -15,10 +15,39 @@ import { ScrollProgress } from './components/ScrollProgress.tsx';
 import { SideRail } from './components/SideRail.tsx';
 import { CustomCursor } from './components/CustomCursor.tsx';
 import { TechByNiteshhPreloader } from './components/preloader/TechByNiteshhPreloader.tsx';
+import { PortfolioProvider } from './context/PortfolioContext.tsx';
+import { AdminPanel } from './components/AdminPanel.tsx';
 import { useScrollReveal } from './hooks/useScrollReveal.ts';
 
-export default function App() {
+function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<string>('hero');
+  const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
+    if (typeof window === 'undefined') return false;
+    return window.location.pathname === '/admin' || window.location.hash === '#admin';
+  });
+
+  useEffect(() => {
+    const syncRoute = () => {
+      setIsAdminRoute(
+        window.location.pathname === '/admin' || window.location.hash === '#admin'
+      );
+    };
+    const handleKey = (e: KeyboardEvent) => {
+      if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
+        e.preventDefault();
+        window.history.pushState({}, '', '/admin');
+        setIsAdminRoute(true);
+      }
+    };
+    window.addEventListener('popstate', syncRoute);
+    window.addEventListener('hashchange', syncRoute);
+    window.addEventListener('keydown', handleKey);
+    return () => {
+      window.removeEventListener('popstate', syncRoute);
+      window.removeEventListener('hashchange', syncRoute);
+      window.removeEventListener('keydown', handleKey);
+    };
+  }, []);
 
   // Activate subtle scroll-reveal entrance animations
   useScrollReveal();
@@ -96,6 +125,17 @@ export default function App() {
     };
   }, []);
 
+  if (isAdminRoute) {
+    return (
+      <AdminPanel
+        onExit={() => {
+          window.history.pushState({}, '', '/');
+          setIsAdminRoute(false);
+        }}
+      />
+    );
+  }
+
   return (
     <TechByNiteshhPreloader oncePerSession={true} totalDurationMs={9000}>
       <div className="min-h-screen bg-[#07090D] text-[#F5F7FA] selection:bg-[#FF8A24] selection:text-white">
@@ -169,5 +209,13 @@ export default function App() {
         <BackToTop />
       </div>
     </TechByNiteshhPreloader>
+  );
+}
+
+export default function App() {
+  return (
+    <PortfolioProvider>
+      <PortfolioShell />
+    </PortfolioProvider>
   );
 }

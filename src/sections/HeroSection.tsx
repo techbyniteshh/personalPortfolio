@@ -10,16 +10,16 @@ import {
   Activity,
   Terminal,
 } from 'lucide-react';
-import {
-  PORTFOLIO_CONFIG,
-  PROJECTS_DATA,
-  SKILL_CERTIFICATES,
-  ACHIEVEMENTS_DATA,
-} from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { ThreeHeroScene } from '../components/ThreeHeroScene.tsx';
 import { SignalDescentCanvas } from '../components/SignalDescentCanvas.tsx';
 
 export const HeroSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const PORTFOLIO_CONFIG = { profile: data.profile, donation: data.donation, contact: data.contact };
+  const PROJECTS_DATA = data.projects;
+  const SKILL_CERTIFICATES = data.certificates;
+  const ACHIEVEMENTS_DATA = data.achievements;
   const containerRef = useRef<HTMLElement | null>(null);
   const [scrollProgress, setScrollProgress] = useState(0);
   const [lerpedProgress, setLerpedProgress] = useState(0);
@@ -161,11 +161,10 @@ export const HeroSection: React.FC = () => {
                   <span>PHASE 01 // TELEMETRY NETWORK ACQUISITION</span>
                 </div>
                 <h1
-                  className="text-display-1 text-white font-bold leading-[1.08] mb-6"
-                  style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                  className="text-display-1 text-white font-bold leading-[1.06] mb-6"
                 >
                   Building Ideas Into{' '}
-                  <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A24] to-[#FDBA74]">
+                  <span className="font-editorial font-normal text-[1.12em] text-[#FF8A24]">
                     Real-World
                   </span>{' '}
                   Digital Experiences.
@@ -218,18 +217,17 @@ export const HeroSection: React.FC = () => {
               </div>
 
               <h1
-                className="text-display-1 text-white font-bold leading-[1.08] mb-6"
-                style={{ fontFamily: "'Playfair Display', Georgia, serif" }}
+                className="text-display-1 text-white font-bold leading-[1.06] mb-6"
               >
                 Building Ideas Into{' '}
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A24] to-[#FDBA74]">
+                <span className="font-editorial font-normal text-[1.12em] text-[#FF8A24]">
                   Real-World
                 </span>{' '}
                 Digital Experiences.
               </h1>
 
               <p className="font-body text-sm sm:text-base text-[#A3ADBA] leading-relaxed mb-8 max-w-lg">
-                I'm Nitesh Chaurasiya — a student developer building across full-stack engineering, IoT hardware telemetry, and Python automation.
+                {PORTFOLIO_CONFIG.profile.subheadline}
               </p>
 
               {/* Action Buttons */}

@@ -7,7 +7,7 @@ import {
   Building,
   ArrowUpRight,
 } from 'lucide-react';
-import { ACHIEVEMENTS_DATA, SKILL_CERTIFICATES } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { CertificateModal, type CertificateModalData } from '../components/CertificateModal.tsx';
 
 interface CredentialItem {
@@ -22,6 +22,9 @@ interface CredentialItem {
 }
 
 export const AchievementsSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const ACHIEVEMENTS_DATA = data.achievements;
+  const SKILL_CERTIFICATES = data.certificates;
   const [selectedCert, setSelectedCert] = useState<CertificateModalData | null>(null);
   const [hoveredItem, setHoveredItem] = useState<CredentialItem | null>(null);
   const [mousePos, setMousePos] = useState({ x: 0, y: 0 });

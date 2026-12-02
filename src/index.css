@@ -1,12 +1,13 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
-  --font-hero: 'Playfair Display', Georgia, serif;
+  --font-display: 'Syne', 'Sora', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Instrument Serif', 'Playfair Display', Georgia, serif;
+  --font-hero: 'Instrument Serif', 'Playfair Display', Georgia, serif;
   --font-michroma: 'Michroma', sans-serif;
   --font-cormorant: 'Cormorant Garamond', Georgia, serif;
   --font-nova: 'Nova Square', sans-serif;
-  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
 
   /* Signal Descent Canonical Design Tokens */
@@ -464,6 +465,13 @@ input[type="button"],
   font-size: 11px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
+}
+
+.font-editorial {
+  font-family: var(--font-editorial);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Subtle Film Grain Noise Overlay (GPU-accelerated, pointer-events off) */

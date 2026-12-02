@@ -13,7 +13,7 @@ import {
   Eye,
   Building,
 } from 'lucide-react';
-import { SKILL_CATEGORIES, SKILL_CERTIFICATES } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 import { CertificateModal, type CertificateModalData } from '../components/CertificateModal.tsx';
 
 interface TrailItem {
@@ -103,6 +103,9 @@ export const SkillsSection: React.FC = () => {
     'Dev Tools & Security': <Shield className="w-4 h-4 text-[#FF8A24]" />,
   };
 
+  const { data } = usePortfolio();
+  const SKILL_CATEGORIES = data.skillCategories;
+  const SKILL_CERTIFICATES = data.certificates;
   const allCategories = ['All', ...SKILL_CATEGORIES.map((c) => c.name)];
 
   const filteredCategories = SKILL_CATEGORIES.filter((cat) => {

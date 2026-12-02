@@ -7,9 +7,11 @@ import {
   Layers,
   Sparkles,
 } from 'lucide-react';
-import { EDUCATION_DATA } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 
 export const EducationSection: React.FC = () => {
+  const { data } = usePortfolio();
+  const EDUCATION_DATA = data.education;
   const workflowSteps = [
     {
       num: '01',

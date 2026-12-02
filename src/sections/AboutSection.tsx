@@ -1,15 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Lightbulb, Terminal, Cpu, Sparkles, BookOpen } from 'lucide-react';
-import { PORTFOLIO_CONFIG } from '../config/portfolio.ts';
+import { usePortfolio } from '../context/PortfolioContext.tsx';
 
 export const AboutSection: React.FC = () => {
+  const { data } = usePortfolio();
   const statementRef = useRef<HTMLDivElement | null>(null);
   const [typedText, setTypedText] = useState('');
   const [hasStartedTyping, setHasStartedTyping] = useState(false);
 
-  // Exact positioning statement from src/config/portfolio.ts
-  const fullStatement =
-    'Pursuing B.VOC in Internet of Things. Passionate about building scalable web applications, embedded hardware systems, and experimenting with AI to solve practical community problems.';
+  // Exact positioning statement from live CMS / src/config/portfolio.ts
+  const fullStatement = data.profile.statement;
 
   useEffect(() => {
     const el = statementRef.current;
@@ -94,7 +94,7 @@ export const AboutSection: React.FC = () => {
         <div data-reveal className="max-w-3xl mb-16">
           <h2 className="font-display text-display-2 text-white font-bold leading-tight">
             Curious by Nature, <br />
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FF8A24] via-[#FDBA74] to-[#49C8FF]">
+            <span className="font-editorial font-normal text-[1.12em] text-[#FF8A24]">
               Builder by Practice.
             </span>
           </h2>
