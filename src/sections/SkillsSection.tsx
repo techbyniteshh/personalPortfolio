@@ -146,29 +146,8 @@ export const SkillsSection: React.FC = () => {
   return (
     <section
       id="skills"
-      ref={sectionRef}
-      onMouseMove={handlePointerMove}
-      onTouchMove={handleTouchMove}
-      className="py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.08] relative overflow-hidden"
+      className="py-24 sm:py-28 bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.08] relative overflow-hidden"
     >
-      {/* Dynamic Cursor Trail Spawner (Confined Strictly to Skills Section) */}
-      <div className="absolute inset-0 pointer-events-none z-30 overflow-hidden" aria-hidden="true">
-        {trail.map((item) => (
-          <div
-            key={item.id}
-            style={{
-              left: `${item.x}px`,
-              top: `${item.y}px`,
-            }}
-            className="absolute -translate-x-1/2 -translate-y-1/2 flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0D1118]/90 border border-[#FF8A24]/40 shadow-[0_0_12px_rgba(255,138,36,0.25)] backdrop-blur-md animate-out fade-out slide-out-to-top-3 duration-1000 fill-mode-forwards pointer-events-none"
-          >
-            {item.icon}
-            <span className="font-mono text-[10px] text-white font-medium whitespace-nowrap">
-              {item.label}
-            </span>
-          </div>
-        ))}
-      </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         

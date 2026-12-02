@@ -13,7 +13,6 @@ import { Footer } from './components/Footer.tsx';
 import { BackToTop } from './components/BackToTop.tsx';
 import { ScrollProgress } from './components/ScrollProgress.tsx';
 import { SideRail } from './components/SideRail.tsx';
-import { CustomCursor } from './components/CustomCursor.tsx';
 import { TechByNiteshhPreloader } from './components/preloader/TechByNiteshhPreloader.tsx';
 import { PortfolioProvider } from './context/PortfolioContext.tsx';
 import { AdminPanel } from './components/AdminPanel.tsx';
@@ -142,14 +141,8 @@ function PortfolioShell() {
         {/* Scroll Progress Indicator */}
         <ScrollProgress />
 
-        {/* Cinematic Noise Grain Overlay */}
-        <div className="film-grain-overlay" aria-hidden="true" />
-
         {/* Desktop Navigation Side Rail */}
         <SideRail activeSection={activeSection} />
-
-        {/* Subtle Precision Pointer Cursor */}
-        <CustomCursor />
 
         {/* Navigation */}
         <Navbar activeSection={activeSection} />

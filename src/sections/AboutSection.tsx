@@ -68,36 +68,21 @@ export const AboutSection: React.FC = () => {
 
   return (
     <section id="about" className="relative bg-[#07090D] text-[#F5F7FA] border-t border-white/[0.08] overflow-hidden">
-      
-      {/* SECTION 2 TRANSITION: Full-Bleed Dark Beat with Typed Character Statement */}
-      <div
-        ref={statementRef}
-        className="w-full bg-[#05070A] border-b border-white/[0.08] py-16 sm:py-20 px-4 sm:px-6 lg:px-8 flex items-center justify-center relative"
-      >
-        <div className="max-w-4xl w-full mx-auto text-left sm:text-center">
-          <div className="inline-flex items-center gap-2 font-mono text-[10px] sm:text-xs text-[#FF8A24] tracking-widest uppercase mb-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#FF8A24] animate-ping" />
-            <span>CORE POSITIONING // ARCHITECT STATEMENT</span>
-          </div>
-
-          <div className="font-mono text-base sm:text-xl md:text-2xl text-white font-medium leading-relaxed tracking-tight min-h-[72px] sm:min-h-[64px]">
-            <span>{typedText}</span>
-            <span className="inline-block w-2.5 h-5 ml-1 bg-[#FF8A24] animate-pulse align-middle" />
-          </div>
-        </div>
-      </div>
-
       {/* Main Narrative & Philosophy Grid */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-24 sm:py-28 relative z-10">
         
         {/* Section Heading */}
         <div data-reveal className="max-w-3xl mb-16">
+          <div className="inline-flex items-center gap-2 font-mono text-xs text-[#FF8A24] tracking-widest uppercase mb-3">
+            <span>ABOUT</span>
+          </div>
           <h2 className="font-display text-display-2 text-white font-bold leading-tight">
             Curious by Nature, <br />
-            <span className="font-editorial font-normal text-[1.12em] text-[#FF8A24]">
-              Builder by Practice.
-            </span>
+            <span className="text-[#FF8A24]">Builder by Practice.</span>
           </h2>
+          <p className="font-body mt-4 text-base text-[#A3ADBA] leading-relaxed">
+            {fullStatement}
+          </p>
         </div>
 
         {/* Story Grid */}

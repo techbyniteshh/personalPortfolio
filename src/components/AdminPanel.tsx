@@ -278,7 +278,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
           </div>
 
           <h1 className="font-display text-2xl font-bold text-white mb-2">
-            Command Center <span className="font-editorial font-normal text-[#FF8A24]">Access</span>
+            Command Center <span className="text-[#FF8A24]">Access</span>
           </h1>
           <p className="text-xs text-[#A3ADBA] leading-relaxed mb-6">
             Authenticate to edit portfolio content, projects, skills, credentials, and sync with Google Sheets (<code className="text-[#FF8A24]">Code.gs</code>).
@@ -353,7 +353,7 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
               <div className="flex items-center gap-2">
                 <Terminal className="w-4 h-4 text-[#FF8A24]" />
                 <span className="font-display font-bold text-base text-white">
-                  TechByNiteshh <span className="font-editorial font-normal text-[#FF8A24]">Studio</span>
+                  TechByNiteshh <span className="text-[#FF8A24]">Studio</span>
                 </span>
                 <span
                   className={`font-mono text-[10px] px-2 py-0.5 rounded-full border ${

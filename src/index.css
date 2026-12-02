@@ -1,14 +1,14 @@
 @import "tailwindcss";
 
 :root {
-  --font-display: 'Syne', 'Sora', system-ui, -apple-system, sans-serif;
-  --font-editorial: 'Instrument Serif', 'Playfair Display', Georgia, serif;
-  --font-hero: 'Instrument Serif', 'Playfair Display', Georgia, serif;
-  --font-michroma: 'Michroma', sans-serif;
+  --font-display: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-editorial: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-hero: 'Sora', system-ui, -apple-system, sans-serif;
+  --font-michroma: 'Sora', system-ui, sans-serif;
   --font-cormorant: 'Cormorant Garamond', Georgia, serif;
   --font-nova: 'Nova Square', sans-serif;
-  --font-body: 'Plus Jakarta Sans', 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', 'IBM Plex Mono', ui-monospace, monospace;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
 
   /* Signal Descent Canonical Design Tokens */
   --bg: #07090D;
@@ -309,63 +309,15 @@ input[type="button"],
   position: relative;
 }
 
-@media (min-width: 1025px) and (min-height: 720px) {
-  .story-chapter {
-    position: sticky;
-    top: 0;
-    box-shadow: 0 -30px 60px rgba(0, 0, 0, 0.85);
-    border-top: 1px solid var(--border-subtle);
-  }
-
-  /* Layered z-index hierarchy across all chapters */
-  .story-chapter-hero {
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .story-chapter-about {
-    z-index: 20;
-  }
-  .story-chapter-skills {
-    z-index: 30;
-  }
-  .story-chapter-projects {
-    z-index: 40;
-  }
-  .story-chapter-education {
-    z-index: 50;
-  }
-  .story-chapter-achievements {
-    z-index: 60;
-  }
-  .story-chapter-articles {
-    z-index: 70;
-  }
-  .story-chapter-contact {
-    z-index: 80;
-  }
-  .story-chapter-fuel {
-    z-index: 90;
-  }
-}
-
-/* On smaller screens or constrained height, fall back to fluid natural scroll */
-@media (max-width: 1024px), (max-height: 719px) {
-  .story-chapter,
-  .story-chapter-hero,
-  .story-chapter-about,
-  .story-chapter-skills,
-  .story-chapter-projects,
-  .story-chapter-education,
-  .story-chapter-achievements,
-  .story-chapter-articles,
-  .story-chapter-contact,
-  .story-chapter-fuel {
-    position: relative !important;
-    top: auto !important;
-    box-shadow: none !important;
-  }
-}
+.story-chapter-hero { z-index: 10; }
+.story-chapter-about { z-index: 20; }
+.story-chapter-skills { z-index: 30; }
+.story-chapter-projects { z-index: 40; }
+.story-chapter-education { z-index: 50; }
+.story-chapter-achievements { z-index: 60; }
+.story-chapter-articles { z-index: 70; }
+.story-chapter-contact { z-index: 80; }
+.story-chapter-fuel { z-index: 90; }
 
 /* ==========================================================================
    Motion Design: Text & Card Reveal System
@@ -468,10 +420,9 @@ input[type="button"],
 }
 
 .font-editorial {
-  font-family: var(--font-editorial);
-  font-style: italic;
-  font-weight: 400;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 /* Subtle Film Grain Noise Overlay (GPU-accelerated, pointer-events off) */
