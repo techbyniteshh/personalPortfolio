@@ -277,7 +277,10 @@ export function TechByNiteshhPreloader({
       }
     };
 
+    let started = false;
     const startLoop = () => {
+      if (started) return;
+      started = true;
       rafRef.current = requestAnimationFrame(tick);
     };
 
