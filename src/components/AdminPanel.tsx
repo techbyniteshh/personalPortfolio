@@ -116,6 +116,11 @@ export const AdminPanel: React.FC<{ onExit: () => void }> = ({ onExit }) => {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ password }),
       });
+      const contentType = resp.headers.get('content-type') || '';
+      if (!contentType.includes('application/json')) {
+        setAuthError('Admin API not reachable. Start the app with `npm run dev` (Express + Vite).');
+        return;
+      }
       const json = await resp.json();
       if (!resp.ok || !json?.token) {
         setAuthError(json?.message || 'Authentication failed.');

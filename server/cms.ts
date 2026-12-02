@@ -131,13 +131,22 @@ function mergeWithDefaults(partial: Partial<PortfolioCmsPayload> | null | undefi
   };
 }
 
-const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'techbyniteshh-admin';
-const TOKEN_SECRET = process.env.ADMIN_TOKEN_SECRET || crypto.createHash('sha256').update(ADMIN_PASSWORD + '_tbn_cms').digest('hex');
 const TOKEN_TTL_MS = 12 * 60 * 60 * 1000; // 12 hours
+
+function getAdminPassword(): string {
+  return process.env.ADMIN_PASSWORD || 'techbyniteshh-admin';
+}
+
+function getTokenSecret(): string {
+  return (
+    process.env.ADMIN_TOKEN_SECRET ||
+    crypto.createHash('sha256').update(getAdminPassword() + '_tbn_cms').digest('hex')
+  );
+}
 
 function signToken(expiresAt: number): string {
   const payload = String(expiresAt);
-  const sig = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('hex');
+  const sig = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('hex');
   return `${payload}.${sig}`;
 }
 
@@ -147,7 +156,7 @@ function verifyToken(token: string): boolean {
   const [payload, sig] = parts;
   const expiresAt = Number(payload);
   if (!Number.isFinite(expiresAt) || Date.now() > expiresAt) return false;
-  const expectedSig = crypto.createHmac('sha256', TOKEN_SECRET).update(payload).digest('hex');
+  const expectedSig = crypto.createHmac('sha256', getTokenSecret()).update(payload).digest('hex');
   try {
     return crypto.timingSafeEqual(Buffer.from(sig), Buffer.from(expectedSig));
   } catch {
@@ -223,7 +232,7 @@ export function registerCmsRoutes(app: Express): void {
   app.post('/api/admin/login', (req: Request, res: Response) => {
     const password = String(req.body?.password || '');
     const a = Buffer.from(password);
-    const b = Buffer.from(ADMIN_PASSWORD);
+    const b = Buffer.from(getAdminPassword());
     const isMatch = a.length === b.length && crypto.timingSafeEqual(a, b);
     if (!isMatch) {
       res.status(401).json({ success: false, message: 'Incorrect admin password.' });

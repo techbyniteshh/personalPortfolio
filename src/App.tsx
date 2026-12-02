@@ -22,14 +22,14 @@ function PortfolioShell() {
   const [activeSection, setActiveSection] = useState<string>('hero');
   const [isAdminRoute, setIsAdminRoute] = useState<boolean>(() => {
     if (typeof window === 'undefined') return false;
-    return window.location.pathname === '/admin' || window.location.hash === '#admin';
+    const cleanPath = window.location.pathname.replace(/\/+$/, '');
+    return cleanPath === '/admin' || window.location.hash === '#admin';
   });
 
   useEffect(() => {
     const syncRoute = () => {
-      setIsAdminRoute(
-        window.location.pathname === '/admin' || window.location.hash === '#admin'
-      );
+      const cleanPath = window.location.pathname.replace(/\/+$/, '');
+      setIsAdminRoute(cleanPath === '/admin' || window.location.hash === '#admin');
     };
     const handleKey = (e: KeyboardEvent) => {
       if (e.ctrlKey && e.shiftKey && e.key.toLowerCase() === 'a') {
