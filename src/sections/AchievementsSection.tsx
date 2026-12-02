@@ -40,7 +40,7 @@ export const AchievementsSection: React.FC = () => {
       issuer: a.issuer,
       year: a.year,
       category: a.badgeType,
-      imageUrl: a.imageUrl,
+      imageUrl: a.imageUrl || '',
       rotate: a.rotate,
       description: a.description,
     })),
